@@ -1,0 +1,11 @@
+node_modules
+.next
+relatorio
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.env*
+
+# Só neste computador: material bruto e anotações
+originais
+MATERIAIS-FALTANTES.md

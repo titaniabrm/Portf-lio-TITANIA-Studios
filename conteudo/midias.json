@@ -1,0 +1,882 @@
+{
+ "arte/bot-comandos": {
+  "id": "arte-bot-comandos-d361bac3",
+  "w": 1920,
+  "h": 1200,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "arte/bot-comandos-em-pe": {
+  "id": "arte-bot-comandos-em-pe-dd3ab707",
+  "w": 1080,
+  "h": 1920,
+  "larguras": [
+   480,
+   960,
+   1080
+  ],
+  "cor": "#080808"
+ },
+ "arte/cartaz-cafeteria": {
+  "id": "arte-cartaz-cafeteria-eae4768a",
+  "w": 1024,
+  "h": 766,
+  "larguras": [
+   480,
+   960,
+   1024
+  ],
+  "cor": "#282828"
+ },
+ "arte/eb-logo": {
+  "id": "arte-eb-logo-1f894436",
+  "w": 763,
+  "h": 445,
+  "larguras": [
+   480,
+   763
+  ],
+  "cor": "#080808"
+ },
+ "arte/passes": {
+  "id": "arte-passes-ab597ece",
+  "w": 1400,
+  "h": 296,
+  "larguras": [
+   480,
+   960,
+   1400
+  ],
+  "cor": "#080808"
+ },
+ "capturas/eb/desktop/1440x900/01-inicio": {
+  "id": "eb-desktop-1440x900-01-inicio-45adaaa3",
+  "w": 2880,
+  "h": 1800,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/eb/desktop/1440x900/02-secao": {
+  "id": "eb-desktop-1440x900-02-secao-8cd25f0d",
+  "w": 2880,
+  "h": 1800,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/eb/desktop/1440x900/03-secao": {
+  "id": "eb-desktop-1440x900-03-secao-8ccedf37",
+  "w": 2880,
+  "h": 1800,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/eb/desktop/1440x900/70-login": {
+  "id": "eb-desktop-1440x900-70-login-c64640a5",
+  "w": 2880,
+  "h": 1800,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/eb/desktop/1920x1080/01-inicio": {
+  "id": "eb-desktop-1920x1080-01-inicio-d4136e2e",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/eb/desktop/1920x1080/02-secao": {
+  "id": "eb-desktop-1920x1080-02-secao-0df75ded",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/eb/movel/390x844/01-inicio": {
+  "id": "eb-movel-390x844-01-inicio-b73ce16b",
+  "w": 1170,
+  "h": 2532,
+  "larguras": [
+   480,
+   960,
+   1170
+  ],
+  "cor": "#080808"
+ },
+ "capturas/eb/navegacao-desktop": {
+  "id": "eb-navegacao-desktop-aebe4578",
+  "w": 1280,
+  "h": 800,
+  "video": true
+ },
+ "capturas/eb/navegacao-movel": {
+  "id": "eb-navegacao-movel-fa6d0657",
+  "w": 480,
+  "h": 1038,
+  "video": true
+ },
+ "capturas/eb/tablet/1024x1366/01-inicio": {
+  "id": "eb-tablet-1024x1366-01-inicio-6de389f3",
+  "w": 2048,
+  "h": 2732,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/imp/desktop/1440x900/01-inicio": {
+  "id": "imp-desktop-1440x900-01-inicio-b6c758d0",
+  "w": 2880,
+  "h": 1800,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/imp/desktop/1440x900/02-secao": {
+  "id": "imp-desktop-1440x900-02-secao-481a6485",
+  "w": 2880,
+  "h": 1800,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/imp/desktop/1440x900/03-secao": {
+  "id": "imp-desktop-1440x900-03-secao-4e22f92c",
+  "w": 2880,
+  "h": 1800,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/imp/desktop/1920x1080/01-inicio": {
+  "id": "imp-desktop-1920x1080-01-inicio-36bc8a19",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/imp/desktop/1920x1080/02-secao": {
+  "id": "imp-desktop-1920x1080-02-secao-f1eeac31",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "capturas/imp/movel/390x844/01-inicio": {
+  "id": "imp-movel-390x844-01-inicio-216618a6",
+  "w": 1170,
+  "h": 2532,
+  "larguras": [
+   480,
+   960,
+   1170
+  ],
+  "cor": "#180808"
+ },
+ "capturas/imp/movel/390x844/03-secao": {
+  "id": "imp-movel-390x844-03-secao-5473b8e6",
+  "w": 1170,
+  "h": 2532,
+  "larguras": [
+   480,
+   960,
+   1170
+  ],
+  "cor": "#080808"
+ },
+ "capturas/imp/movel/390x844/80-menu": {
+  "id": "imp-movel-390x844-80-menu-b77105d3",
+  "w": 1170,
+  "h": 2532,
+  "larguras": [
+   480,
+   960,
+   1170
+  ],
+  "cor": "#080808"
+ },
+ "capturas/imp/navegacao-desktop": {
+  "id": "imp-navegacao-desktop-47075ca6",
+  "w": 1280,
+  "h": 800,
+  "video": true
+ },
+ "capturas/imp/navegacao-movel": {
+  "id": "imp-navegacao-movel-b6ca22a9",
+  "w": 480,
+  "h": 1038,
+  "video": true
+ },
+ "roblox/fotos/arena-caminhao": {
+  "id": "fotos-arena-caminhao-15008925",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#281818"
+ },
+ "roblox/fotos/arena-do-alto": {
+  "id": "fotos-arena-do-alto-3cedcfb6",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#382828"
+ },
+ "roblox/fotos/arena-do-alto-em-pe": {
+  "id": "fotos-arena-do-alto-em-pe-8f385b70",
+  "w": 430,
+  "h": 741,
+  "larguras": [
+   430
+  ],
+  "cor": "#281818"
+ },
+ "roblox/fotos/arena-entrada": {
+  "id": "fotos-arena-entrada-4277cfc3",
+  "w": 1714,
+  "h": 662,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1714
+  ],
+  "cor": "#080808"
+ },
+ "roblox/fotos/arena-reserva": {
+  "id": "fotos-arena-reserva-dc64be23",
+  "w": 1770,
+  "h": 685,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1770
+  ],
+  "cor": "#080808"
+ },
+ "roblox/fotos/arena-ruinas": {
+  "id": "fotos-arena-ruinas-062efe59",
+  "w": 1720,
+  "h": 666,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1720
+  ],
+  "cor": "#281818"
+ },
+ "roblox/fotos/arena-torre": {
+  "id": "fotos-arena-torre-0cb26905",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#080808"
+ },
+ "roblox/fotos/arena-trincheira": {
+  "id": "fotos-arena-trincheira-72c1d596",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/bip-fachada": {
+  "id": "fotos-bip-fachada-2452bfdf",
+  "w": 1790,
+  "h": 693,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1790
+  ],
+  "cor": "#080808"
+ },
+ "roblox/fotos/bip-portao": {
+  "id": "fotos-bip-portao-a4f2ef39",
+  "w": 1440,
+  "h": 560,
+  "larguras": [
+   480,
+   960,
+   1440
+  ],
+  "cor": "#080808"
+ },
+ "roblox/fotos/cabana-fachada": {
+  "id": "fotos-cabana-fachada-c92204ab",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#181808"
+ },
+ "roblox/fotos/cabana-interior": {
+  "id": "fotos-cabana-interior-40292954",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#482808"
+ },
+ "roblox/fotos/cafeteria-fachada": {
+  "id": "fotos-cafeteria-fachada-a90128ea",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/cafeteria-interior": {
+  "id": "fotos-cafeteria-interior-ebc47688",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#381808"
+ },
+ "roblox/fotos/cafeteria-interior-em-pe": {
+  "id": "fotos-cafeteria-interior-em-pe-80ef9f1d",
+  "w": 430,
+  "h": 741,
+  "larguras": [
+   430
+  ],
+  "cor": "#481808"
+ },
+ "roblox/fotos/cgmex-fachada": {
+  "id": "fotos-cgmex-fachada-a892087f",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#082848"
+ },
+ "roblox/fotos/cgmex-recepcao": {
+  "id": "fotos-cgmex-recepcao-2713b25c",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#e8d8b8"
+ },
+ "roblox/fotos/ilha-anel": {
+  "id": "fotos-ilha-anel-45dda5b3",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/ilha-aviao": {
+  "id": "fotos-ilha-aviao-339cc076",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/ilha-canal": {
+  "id": "fotos-ilha-canal-e6f7ae33",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/ilha-copa": {
+  "id": "fotos-ilha-copa-b8355e5c",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/ilha-do-alto": {
+  "id": "fotos-ilha-do-alto-49d256e6",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/ilha-patio-de-cargas": {
+  "id": "fotos-ilha-patio-de-cargas-f557e93c",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/ilha-torre": {
+  "id": "fotos-ilha-torre-343a7c31",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/ilha-torre-em-pe": {
+  "id": "fotos-ilha-torre-em-pe-9af9fe4a",
+  "w": 430,
+  "h": 741,
+  "larguras": [
+   430
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/ilha-trincheiras": {
+  "id": "fotos-ilha-trincheiras-8151ea20",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#f8f8f8"
+ },
+ "roblox/fotos/patio-frente": {
+  "id": "fotos-patio-frente-4f89ca91",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#483838"
+ },
+ "roblox/fotos/patio-frente-em-pe": {
+  "id": "fotos-patio-frente-em-pe-2a41050b",
+  "w": 430,
+  "h": 741,
+  "larguras": [
+   430
+  ],
+  "cor": "#483838"
+ },
+ "roblox/fotos/patio-tribuna": {
+  "id": "fotos-patio-tribuna-00ede48f",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#483838"
+ },
+ "roblox/fotos/patio-tribuna-de-perto": {
+  "id": "fotos-patio-tribuna-de-perto-73924e83",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#383838"
+ },
+ "roblox/fotos/patio-tribuna-em-pe": {
+  "id": "fotos-patio-tribuna-em-pe-d5934257",
+  "w": 430,
+  "h": 741,
+  "larguras": [
+   430
+  ],
+  "cor": "#483838"
+ },
+ "roblox/fotos/portao-recrutamento": {
+  "id": "fotos-portao-recrutamento-31620ea1",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#182838"
+ },
+ "roblox/fotos/portao-recrutamento-em-pe": {
+  "id": "fotos-portao-recrutamento-em-pe-cfd78f98",
+  "w": 430,
+  "h": 741,
+  "larguras": [
+   430
+  ],
+  "cor": "#182838"
+ },
+ "roblox/fotos/quartel-reuniao": {
+  "id": "fotos-quartel-reuniao-3f9cce1b",
+  "w": 1914,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1914
+  ],
+  "cor": "#583828"
+ },
+ "roblox/interface/arsenal": {
+  "id": "interface-arsenal-f48d1b91",
+  "w": 1277,
+  "h": 741,
+  "larguras": [
+   480,
+   960,
+   1277
+  ],
+  "cor": "#082818"
+ },
+ "roblox/interface/cinema-carregamento": {
+  "id": "interface-cinema-carregamento-47292c20",
+  "w": 1417,
+  "h": 717,
+  "larguras": [
+   480,
+   960,
+   1417
+  ],
+  "cor": "#080808"
+ },
+ "roblox/interface/configuracoes": {
+  "id": "interface-configuracoes-9da2de45",
+  "w": 1417,
+  "h": 717,
+  "larguras": [
+   480,
+   960,
+   1417
+  ],
+  "cor": "#183828"
+ },
+ "roblox/interface/divisao-celular": {
+  "id": "interface-divisao-celular-91fd7d63",
+  "w": 627,
+  "h": 288,
+  "larguras": [
+   480,
+   627
+  ],
+  "cor": "#081818"
+ },
+ "roblox/interface/divisao-pc": {
+  "id": "interface-divisao-pc-7b85b286",
+  "w": 1417,
+  "h": 717,
+  "larguras": [
+   480,
+   960,
+   1417
+  ],
+  "cor": "#080808"
+ },
+ "roblox/interface/loja": {
+  "id": "interface-loja-db055947",
+  "w": 1417,
+  "h": 717,
+  "larguras": [
+   480,
+   960,
+   1417
+  ],
+  "cor": "#082818"
+ },
+ "roblox/interface/loja-em-pe": {
+  "id": "interface-loja-em-pe-091dbec3",
+  "w": 416,
+  "h": 717,
+  "larguras": [
+   416
+  ],
+  "cor": "#082818"
+ },
+ "roblox/interface/servidores-celular-codigo": {
+  "id": "interface-servidores-celular-codigo-0002eb65",
+  "w": 627,
+  "h": 288,
+  "larguras": [
+   480,
+   627
+  ],
+  "cor": "#080808"
+ },
+ "roblox/interface/servidores-celular-meu": {
+  "id": "interface-servidores-celular-meu-29c58364",
+  "w": 627,
+  "h": 288,
+  "larguras": [
+   480,
+   627
+  ],
+  "cor": "#080808"
+ },
+ "roblox/interface/servidores-pc": {
+  "id": "interface-servidores-pc-99724cab",
+  "w": 1371,
+  "h": 753,
+  "larguras": [
+   480,
+   960,
+   1371
+  ],
+  "cor": "#080808"
+ },
+ "roblox/interface/treino": {
+  "id": "interface-treino-e7815972",
+  "w": 1412,
+  "h": 717,
+  "larguras": [
+   480,
+   960,
+   1412
+  ],
+  "cor": "#183828"
+ },
+ "roblox/projeto/arena-aerea": {
+  "id": "projeto-arena-aerea-d36da50d",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#b8b8a8"
+ },
+ "roblox/projeto/arena-armas-lado": {
+  "id": "projeto-arena-armas-lado-b224f911",
+  "w": 2200,
+  "h": 930,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#a8a8b8"
+ },
+ "roblox/projeto/arena-topo": {
+  "id": "projeto-arena-topo-0ce32316",
+  "w": 1920,
+  "h": 1440,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#b8a8a8"
+ },
+ "roblox/projeto/parkour-T2": {
+  "id": "projeto-parkour-t2-f3241c6c",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#686868"
+ },
+ "roblox/projeto/parkour-T4": {
+  "id": "projeto-parkour-t4-a9b7bbb5",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#88a8c8"
+ },
+ "roblox/projeto/patio-aerea": {
+  "id": "projeto-patio-aerea-901267fb",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#686868"
+ },
+ "roblox/projeto/patio-frente": {
+  "id": "projeto-patio-frente-7be36c37",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#889898"
+ },
+ "roblox/projeto/patio-noite": {
+  "id": "projeto-patio-noite-9bc31691",
+  "w": 1920,
+  "h": 1080,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#080808"
+ },
+ "roblox/projeto/patio-planta": {
+  "id": "projeto-patio-planta-1c1a7c3a",
+  "w": 1920,
+  "h": 1200,
+  "larguras": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "cor": "#889898"
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "oficial": false,
+  "aviso": "GEOMETRIA PROVISÓRIA, só para desenvolver a cena. Troque pelas peças traçadas da logo oficial e mude oficial para true (ver README).",
+  "angulo": 45,
+  "largura": 600,
+  "altura": 640,
+  "pecas": [
+    { "id": "barra-esquerda", "cor": "#C000FF", "ordem": 1, "pontos": [[0, 20], [262, 20], [142, 140], [0, 140]] },
+    { "id": "barra-direita", "cor": "#6500FF", "ordem": 0, "pontos": [[280, 20], [600, 20], [480, 140], [160, 140]] },
+    { "id": "haste-esquerda", "cor": "#8B00FF", "ordem": 1, "pontos": [[194, 158], [294, 158], [294, 400], [194, 500]] },
+    { "id": "haste-direita", "cor": "#3700FF", "ordem": 0, "pontos": [[308, 158], [412, 158], [412, 330], [308, 434]] },
+    { "id": "lasca", "cor": "#54DFFF", "ordem": 2, "pontos": [[308, 456], [412, 352], [412, 408], [308, 512]] },
+    { "id": "base", "cor": "#C6A8FF", "ordem": 1, "pontos": [[194, 522], [294, 422], [294, 540], [194, 640]] }
+  ]
+}
