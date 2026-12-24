@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { caminhoInicio } from "@/conteudo/site";
-import { PERDIDA } from "@/conteudo/textos";
+import { NOME_MARCA, PERDIDA } from "@/conteudo/textos";
 import { estado } from "@/palco/coreografia";
 import { usePreferencias } from "./Preferencias";
 import { som } from "./som";
@@ -17,6 +17,9 @@ export function NaoEncontrada() {
       estado.soltas = false;
     };
   }, []);
+  useEffect(() => {
+    document.title = `${t(PERDIDA.titulo)} | ${NOME_MARCA}`;
+  }, [t]);
   return (
     <main id="conteudo" tabIndex={-1} className="perdida" data-pose="perdida">
       <div className="lg:max-w-[46%]">

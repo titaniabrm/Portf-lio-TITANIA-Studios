@@ -15,8 +15,8 @@ const RAIZ = path.resolve(import.meta.dirname, "..", "originais", "capturas");
 
 const TAMANHOS = {
   desktop: [
-    ["2560x1440", 2560, 1440, 1, false],
-    ["1920x1080", 1920, 1080, 1, false],
+    ["2560x1440", 2560, 1440, 1.5, false],
+    ["1920x1080", 1920, 1080, 2, false],
     ["1440x900", 1440, 900, 2, false],
   ],
   tablet: [
@@ -132,8 +132,17 @@ async function capturar([rotulo, width, height, dpr, toque]) {
   for (const titulo of site.secoes) {
     const alvo = page.getByText(titulo, { exact: false }).first();
     if (!(await alvo.count())) continue;
-    await alvo.evaluate((e) => (e.closest("section") ?? e).scrollIntoView({ block: "start", behavior: "instant" }));
-    await pausa(900);
+    await alvo.evaluate((e) => {
+      const sec = e.closest("section") ?? e;
+      const r = sec.getBoundingClientRect();
+      const nav = document.querySelector("header, nav")?.getBoundingClientRect().height ?? 0;
+      // Centraliza seções que cabem na tela; se for maior, encosta logo abaixo do cabeçalho fixo.
+      const topo = r.top + scrollY;
+      const y = r.height < innerHeight - nav ? topo - Math.max(nav, (innerHeight - r.height) / 2) : topo - nav + 8;
+      scrollTo({ top: Math.max(0, y), behavior: "instant" });
+    });
+    await pausa(950);
+    await assentar(page);
     await page.screenshot({ path: path.join(dir, `${String(i++).padStart(2, "0")}-secao.png`) });
   }
   await page.evaluate(() => scrollTo(0, 0));
@@ -153,6 +162,10 @@ async function capturar([rotulo, width, height, dpr, toque]) {
     await pausa(2500);
     await dispensar(page);
     await assentar(page);
+    if (nome === "loja") {
+      await page.evaluate(() => scrollTo({ top: 120, behavior: "instant" }));
+      await pausa(400);
+    }
     await page.screenshot({ path: path.join(dir, `70-${nome}.png`) });
   }
   await ctx.close();

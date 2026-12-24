@@ -7,6 +7,8 @@ interface Midia {
   larguras?: number[];
   cor?: string;
   video?: boolean;
+  /** Há também uma versão menor do vídeo, para telas estreitas. */
+  movel?: boolean;
 }
 
 const MIDIAS = indice as Record<string, Midia>;

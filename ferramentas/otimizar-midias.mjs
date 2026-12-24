@@ -19,7 +19,8 @@ const RAIZ = path.resolve(import.meta.dirname, "..");
 const ORIGENS = path.join(RAIZ, "originais");
 const SAIDA = path.join(RAIZ, "public", "m");
 const INDICE = path.join(RAIZ, "conteudo", "midias.json");
-const LARGURAS = [480, 960, 1600];
+const LARGURAS = [480, 960, 1600, 2560];
+const PERFIL_MIDIA = "hd-v2";
 
 /** Recortes que tiram o contador de FPS e a carteira das fotos feitas no Studio. */
 const RECORTES = {};
@@ -37,11 +38,16 @@ async function achar(arquivo, exts) {
 
 const imagens = new Set(EXTRAS);
 const videos = new Map();
+const filmes = new Map();
 for (const p of PROJETOS) {
   for (const i of [p.capa, ...p.galeria, ...(p.comparacoes ?? []).flatMap((c) => [c.antes, c.depois])]) imagens.add(i.arquivo);
   if (p.capaEmPe) imagens.add(p.capaEmPe);
   for (const t of Object.values(p.telas ?? {})) imagens.add(t);
   for (const v of p.videos ?? []) videos.set(v.arquivo, v.formato);
+  if (p.filme) {
+    videos.set(p.filme.arquivo, "cinema");
+    filmes.set(p.filme.arquivo, p.filme);
+  }
 }
 
 // Numa cópia do repositório sem os originais, seguir adiante apagaria todas as imagens do site.
@@ -62,14 +68,19 @@ async function fazerImagem(arquivo) {
   const recorte = RECORTES[arquivo];
   const base = () => (recorte ? sharp(bruto).extract(recorte) : sharp(bruto));
   const { width, height } = recorte ?? (await sharp(bruto).metadata());
-  const id = `${nomeLimpo(arquivo)}-${curto(Buffer.concat([bruto, Buffer.from(JSON.stringify(recorte ?? 0))]))}`;
-  const larguras = [...new Set([...LARGURAS.filter((l) => l < width), Math.min(width, 1920)])];
+  const id = `${nomeLimpo(arquivo)}-${curto(Buffer.concat([bruto, Buffer.from(JSON.stringify(recorte ?? 0) + PERFIL_MIDIA)]))}`;
+  const larguras = [...new Set([...LARGURAS.filter((l) => l < width), Math.min(width, 3840)])];
   for (const l of larguras) {
-    for (const [ext, op] of [["avif", { quality: 58, effort: 4 }], ["webp", { quality: 80 }]]) {
+    const qAvif = l <= 960 ? 68 : 74;
+    const qWebp = l <= 960 ? 84 : 89;
+    for (const [ext, op] of [
+      ["avif", { quality: qAvif, effort: 5, chromaSubsampling: l >= 1600 ? "4:4:4" : "4:2:0" }],
+      ["webp", { quality: qWebp, smartSubsample: true, effort: 5 }],
+    ]) {
       const nome = `${id}-${l}.${ext}`;
       usados.add(nome);
       const destino = path.join(SAIDA, nome);
-      if (!existsSync(destino)) await base().resize({ width: l, withoutEnlargement: true })[ext](op).toFile(destino);
+      if (!existsSync(destino)) await base().resize({ width: l, withoutEnlargement: true, kernel: sharp.kernel.lanczos3 })[ext](op).toFile(destino);
     }
   }
   const { dominant: d } = await base().resize(64).stats();
@@ -79,19 +90,33 @@ async function fazerImagem(arquivo) {
 async function fazerVideo([arquivo, formato]) {
   const origem = await achar(arquivo, ["mp4", "mov", "webm"]);
   if (!origem) return faltando.push(arquivo);
-  const id = `${nomeLimpo(arquivo)}-${curto(await readFile(origem))}`;
-  const largura = formato === "movel" ? 480 : 1280;
+  // O corte dos capítulos faz parte do vídeo gerado: mudou, muda o nome.
+  const id = `${nomeLimpo(arquivo)}-${curto(Buffer.concat([await readFile(origem), Buffer.from((formato === "cinema" ? JSON.stringify(filmes.get(arquivo).capitulos) : "") + PERFIL_MIDIA)]))}`;
+  const largura = { movel: 640, desktop: 1600, cinema: 1888 }[formato];
+  const cinema = formato === "cinema";
+  const filme = filmes.get(arquivo);
   const mp4 = path.join(SAIDA, `${id}.mp4`);
   const capa = path.join(SAIDA, `${id}.webp`);
   usados.add(`${id}.mp4`).add(`${id}.webp`);
-  if (!existsSync(mp4)) {
-    const r = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", origem, "-an", "-vf", `scale=${largura}:-2:flags=lanczos`, "-c:v", "libx264", "-crf", "27", "-preset", "slow", "-profile:v", "high", "-pix_fmt", "yuv420p", "-movflags", "+faststart", mp4], { encoding: "utf8" });
-    if (r.status !== 0) throw new Error(r.stderr);
+  // No filme, quadros-chave próximos deixam o salto entre capítulos imediato.
+  const saltos = cinema ? ["-g", "45", "-force_key_frames", filme.capitulos.map((c) => c.em).join(",")] : [];
+  const codificar = (l, crf, destino) => {
+    const r = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-i", origem, "-an", "-vf", `scale=${l}:-2:flags=lanczos`, "-c:v", "libx264", "-crf", String(crf), "-preset", "slow", ...saltos, "-profile:v", "high", "-pix_fmt", "yuv420p", "-movflags", "+faststart", destino], { encoding: "utf8" });
+    if (r.error || r.status !== 0) throw new Error(r.error?.message || r.stderr || "Falha ao codificar vídeo com ffmpeg.");
+  };
+  if (!existsSync(mp4)) codificar(largura, cinema ? 24 : 23, mp4);
+  if (cinema) {
+    const menor = path.join(SAIDA, `${id}-m.mp4`);
+    usados.add(`${id}-m.mp4`);
+    if (!existsSync(menor)) codificar(960, 26, menor);
   }
-  const quadro = spawnSync("ffmpeg", ["-loglevel", "error", "-i", mp4, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 64e6 }).stdout;
+  const instante = cinema ? String(Math.min(9.3, Math.max(0, (filme?.duracao ?? 9.3) * 0.25))) : "0";
+  const cap = spawnSync("ffmpeg", ["-loglevel", "error", "-ss", instante, "-i", mp4, "-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "-"], { maxBuffer: 64e6 });
+  if (cap.error || cap.status !== 0 || !cap.stdout?.length) throw new Error(cap.error?.message || cap.stderr?.toString() || "Falha ao extrair capa do vídeo.");
+  const quadro = cap.stdout;
   const meta = await sharp(quadro).metadata();
-  if (!existsSync(capa)) await sharp(quadro).webp({ quality: 74 }).toFile(capa);
-  indice[arquivo] = { id, w: meta.width, h: meta.height, video: true };
+  if (!existsSync(capa)) await sharp(quadro).webp({ quality: 86, smartSubsample: true }).toFile(capa);
+  indice[arquivo] = { id, w: meta.width, h: meta.height, video: true, ...(cinema && { movel: true }) };
 }
 
 const fila = [...imagens];

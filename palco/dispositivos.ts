@@ -27,6 +27,11 @@ import { estado } from "./coreografia";
 
 const carregador = new TextureLoader();
 const guardadas = new Map<string, Promise<Texture>>();
+let anisotropiaMax = 8;
+
+export function definirAnisotropia(n: number): void {
+  anisotropiaMax = Math.max(1, Math.min(16, n));
+}
 
 /** Texturas com reaproveitamento: a mesma captura nunca é baixada duas vezes. */
 export function texturaDe(arquivo: string, larguraAlvo: number): Promise<Texture> {
@@ -36,7 +41,7 @@ export function texturaDe(arquivo: string, larguraAlvo: number): Promise<Texture
     t = carregador.loadAsync(url).then((x) => {
       x.colorSpace = SRGBColorSpace;
       x.minFilter = LinearMipmapLinearFilter;
-      x.anisotropy = 4;
+      x.anisotropy = anisotropiaMax;
       estado.novidade++;
       return x;
     });
@@ -176,7 +181,7 @@ export class TelaDaGaleria {
   mostrar(arquivo: string): void {
     if (arquivo === this.atual) return;
     this.atual = arquivo;
-    texturaDe(arquivo, 1200)
+    texturaDe(arquivo, 1600)
       .then((t) => {
         if (arquivo !== this.atual) return;
         const u = this.mat.uniforms;
@@ -303,9 +308,9 @@ export class Aparelhos {
         })
         .catch(() => {});
     };
-    ligar("notebook", t.notebook, 3 / 1.875, 1400);
-    ligar("celular", t.celular, 0.79 / 1.71, 700);
-    if (t.monitor) ligar("monitor", t.monitor, 4.48 / 2.52, 1400);
+    ligar("notebook", t.notebook, 3 / 1.875, 1920);
+    ligar("celular", t.celular, 0.79 / 1.71, 1170);
+    if (t.monitor) ligar("monitor", t.monitor, 4.48 / 2.52, 1920);
   }
 
   /** `presenca` 0 a 1: abre a tampa, acende as telas e aproxima as peças. */

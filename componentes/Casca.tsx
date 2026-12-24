@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { caminhoInicio, REDES, traduzirCaminho } from "@/conteudo/site";
-import { NOME_MARCA, UI } from "@/conteudo/textos";
+import { MOVIMENTO, NOME_MARCA, UI } from "@/conteudo/textos";
 import type { Idioma, Texto } from "@/conteudo/tipos";
 import { estado } from "@/palco/coreografia";
 import type { Escolha } from "@/palco/qualidade";
@@ -15,6 +15,7 @@ import { LinkCorte, useNavegar } from "./Transicao";
 const SECOES: { id: string; nome: Texto }[] = [
   { id: "projetos", nome: UI.projetos },
   { id: "especialidades", nome: UI.especialidades },
+  { id: "movimento", nome: MOVIMENTO.nome },
   { id: "sobre", nome: UI.sobre },
 ];
 
@@ -116,7 +117,7 @@ export function Cabecalho() {
       <LinkCorte href={inicio} aria-label={`${NOME_MARCA}, ${t(UI.inicio).toLowerCase()}`} onClick={irAoInicio} onPointerEnter={() => estado.brilho++}>
         <Marca />
       </LinkCorte>
-      <nav aria-label={t(UI.navegacao)} className="hidden items-center gap-8 lg:flex">
+      <nav aria-label={t(UI.navegacao)} className="hidden items-center gap-5 lg:flex xl:gap-8">
         {SECOES.map((s) => (
           <a key={s.id} {...secao(s.id)} className="elo elo-calmo py-2">
             {t(s.nome)}
@@ -180,6 +181,7 @@ const CAPITULOS: { id: string; nome: Texto }[] = [
   { id: "inicio", nome: UI.inicio },
   { id: "sobre", nome: UI.sobre },
   { id: "especialidades", nome: UI.especialidades },
+  { id: "movimento", nome: MOVIMENTO.nome },
   { id: "projetos", nome: UI.projetos },
   { id: "fim", nome: UI.encerramento },
 ];

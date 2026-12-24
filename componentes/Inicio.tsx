@@ -9,6 +9,7 @@ import { Capitulos, Rodape } from "./Casca";
 import { Especialidades } from "./Especialidades";
 import { Galeria } from "./Galeria";
 import { Imagem } from "./Midia";
+import { Movimento } from "./Movimento";
 import { usePreferencias } from "./Preferencias";
 import { Titulo } from "./Titulo";
 import { irPara } from "./Rolagem";
@@ -194,6 +195,9 @@ export function Inicio() {
         </Suspense>
         <Suspense>
           <Especialidades />
+        </Suspense>
+        <Suspense>
+          <Movimento />
         </Suspense>
         <Suspense>
           <Galeria />

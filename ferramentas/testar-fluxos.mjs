@@ -102,14 +102,95 @@ const FLUXOS = {
     certo(Math.abs(topo) < 120, `parou a ${Math.round(topo)} px da seção`);
     return p;
   },
+  "filme da entrada toca, pausa e pula por capítulo": async () => {
+    const p = await abrir("/projetos/eb-da-nata");
+    await irAte(p, ".filme-tela");
+    const v = (f) => p.evaluate(f);
+    await p.waitForFunction(() => { const x = document.querySelector(".filme video"); return !x.paused && x.currentTime > 0.3; }, null, { timeout: 12000 });
+    certo(await v(() => document.querySelector(".filme video").muted), "deveria tocar sem som");
+    await p.locator(".filme-pe li button").nth(3).click();
+    await p.waitForFunction(() => document.querySelector(".filme video").currentTime > 37.5, null, { timeout: 8000 });
+    await p.waitForFunction(() => document.querySelectorAll(".filme-pe li button")[3].getAttribute("aria-current") === "true", null, { timeout: 4000 });
+    await p.locator(".filme-pe").getByRole("button", { name: "Pausar" }).click();
+    await pausa(200);
+    certo(await v(() => document.querySelector(".filme video").paused), "não pausou");
+    return p;
+  },
+  "animações trocam, pausam e giram": async () => {
+    const p = await abrir("/projetos/animacoes-r6");
+    await pronta(p);
+    const pediu = [];
+    p.on("response", (r) => /r6\.bin|onca\.glb/.test(r.url()) && pediu.push(r.status()));
+    await irAte(p, ".animacoes-palco");
+    await pausa(2500);
+    certo(pediu.length === 2 && pediu.every((x) => x === 200), `arquivos da animação: ${pediu.join(", ") || "nenhum"}`);
+    const foto = async () => (await p.locator(".animacoes-palco").screenshot()).toString("base64");
+    const a = await foto();
+    await p.locator(".animacoes .escolha").nth(5).click();
+    await pausa(1500);
+    certo((await p.locator(".animacoes h3").textContent()) === "Mirar e recarregar", "o texto não acompanhou a escolha");
+    const b2 = await foto();
+    certo(a !== b2, "a cena não mudou");
+    await p.locator(".animacoes").getByRole("button", { name: "Pausar" }).click();
+    certo(await p.locator(".animacoes").getByRole("button", { name: "Reproduzir" }).isVisible(), "não pausou");
+    const antesGiro = await foto();
+    await p.locator(".animacoes").getByRole("button", { name: "Girar para a direita" }).click();
+    await pausa(600);
+    certo(antesGiro !== (await foto()), "botão de girar não moveu o boneco");
+    return p;
+  },
+  "filme espera o pedido com menos movimento": async () => {
+    const p = await abrir("/projetos/eb-da-nata", { calmo: true });
+    await irAte(p, ".filme-tela");
+    await pausa(1500);
+    certo(await p.evaluate(() => document.querySelector(".filme video").paused), "tocou sozinho");
+    await p.locator(".filme-pe li button").nth(1).click();
+    await p.waitForFunction(() => { const v = document.querySelector(".filme video"); return !v.paused && v.currentTime > 11.7; }, null, { timeout: 8000 });
+    return p;
+  },
+  "animações que não baixam viram fotos": async () => {
+    const p = await abrir("/", { q: "baixa" });
+    await p.route("**/animacoes/r6.bin", (r) => r.abort());
+    await p.goto(URL_ + "/projetos/animacoes-r6", { waitUntil: "load" });
+    await pronta(p);
+    await irAte(p, ".animacoes-palco");
+    await p.waitForSelector(".animacoes-palco img", { timeout: 15000 });
+    p.erros = p.erros.filter((e) => !/ERR_FAILED|r6\.bin|animações não carregaram/i.test(e));
+    return p;
+  },
+  "animações sem 3D mostram a foto de cada uma": async () => {
+    const p = await abrir("/projetos/animacoes-r6", { q: "estatica" });
+    await irAte(p, ".animacoes-palco");
+    await p.locator(".animacoes .escolha").nth(2).click();
+    await p.waitForFunction(() => { const i = document.querySelector(".animacoes-palco img"); return i?.src.endsWith("/chao.webp") && i.complete && i.naturalWidth > 0; }, null, { timeout: 6000 });
+    return p;
+  },
+  "animações ficam paradas com menos movimento": async () => {
+    const p = await abrir("/projetos/animacoes-r6", { calmo: true });
+    await pronta(p);
+    await irAte(p, ".animacoes-palco");
+    await pausa(1800);
+    const foto = async () => (await p.locator(".animacoes-palco").screenshot()).toString("base64");
+    const a = await foto();
+    await pausa(900);
+    certo(a === (await foto()), "a cena se mexe sozinha");
+    certo(await p.locator(".animacoes").getByRole("button", { name: "Reproduzir" }).isVisible(), "deveria oferecer reproduzir");
+    await p.locator(".animacoes").getByRole("button", { name: "Reproduzir" }).click();
+    await pausa(900);
+    certo(a !== (await foto()), "não tocou depois do pedido");
+    return p;
+  },
   "tela cheia com teclado": async () => {
     const p = await abrir("/projetos/arena-pvp");
     await irAte(p, ".ampliar");
     await p.locator(".ampliar").first().click();
     certo(await p.locator(".lightbox[open]").isVisible(), "não abriu");
     const a = await p.locator(".lightbox img").getAttribute("src");
+    await p.locator(".lightbox").getByRole("button", { name: "Ampliar" }).click();
+    certo((await p.locator(".lightbox").getAttribute("data-zoom")) === "true", "zoom não ativou");
     await p.keyboard.press("ArrowRight");
     await pausa(150);
+    certo((await p.locator(".lightbox").getAttribute("data-zoom")) === "false", "zoom não resetou ao trocar imagem");
     certo((await p.locator(".lightbox img").getAttribute("src")) !== a, "seta não trocou a imagem");
     await p.keyboard.press("Escape");
     await pausa(150);
@@ -265,6 +346,7 @@ const FLUXOS = {
     await p.getByRole("button", { name: "EN, English" }).click();
     await pausa(300);
     certo((await p.locator("h1").textContent()).includes("came apart"), "o texto não mudou");
+    certo((await p.title()).includes("came apart"), `título da aba 404 ficou em português: ${await p.title()}`);
     certo((await p.evaluate(() => location.pathname)) === "/nada-aqui", "o endereço mudou");
     const h = await (await fetch(`${URL_}/en`)).text();
     certo(/<div lang="en"/.test(h) && /content-language" content="en"/.test(h), "/en sai do servidor sem o idioma certo");
@@ -273,7 +355,7 @@ const FLUXOS = {
   "links, sitemap e metadados": async () => {
     const mapa = await (await fetch(`${URL_}/sitemap.xml`)).text();
     const rotas = [...mapa.matchAll(/<loc>[^<]*?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
-    certo(rotas.length === 22, `sitemap com ${rotas.length} endereços, esperava 22`);
+    certo(rotas.length === 24, `sitemap com ${rotas.length} endereços, esperava 24`);
     const vistos = new Set();
     for (const r of rotas) {
       const res = await fetch(URL_ + r);

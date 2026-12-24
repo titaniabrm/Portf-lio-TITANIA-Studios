@@ -5,6 +5,8 @@ import { Color, CompressedCubeTexture, DataUtils, HalfFloatType, LinearFilter, L
  * Cada linha é um nível, com seis faces lado a lado; os valores usam a curva 16·(v/255)⁴.
  * Poupa o cálculo no aparelho do visitante. O Three reconhece o resultado como um cubo pré-filtrado.
  */
+const ceder = () => new Promise<void>((ok) => setTimeout(ok, 0));
+
 export async function carregarReflexos(): Promise<CompressedCubeTexture> {
   const r = await fetch("/marca/reflexos.webp");
   if (!r.ok) throw new Error(`reflexos.webp: ${r.status}`);
@@ -22,6 +24,7 @@ export async function carregarReflexos(): Promise<CompressedCubeTexture> {
   const um = DataUtils.toHalfFloat(1);
   const faces = Array.from({ length: 6 }, () => ({ width: lado, height: lado, mipmaps: [] as { data: Uint16Array; width: number; height: number }[] }));
   for (let y0 = 0, t = lado; y0 < altura; y0 += t, t >>= 1) {
+    if (t >= 32) await ceder();
     faces.forEach((face, f) => {
       const data = new Uint16Array(t * t * 4).fill(um);
       for (let y = 0; y < t; y++) {
@@ -87,14 +90,14 @@ export function criarMaterial(cor: string, opcoes: { fundo?: boolean } = {}): Me
   const c = new Color(cor);
   const m = new MeshPhysicalMaterial({
     color: opcoes.fundo ? c.clone().multiplyScalar(0.012) : c,
-    metalness: opcoes.fundo ? 0 : 0.72,
-    roughness: opcoes.fundo ? 0.62 : 0.31,
-    clearcoat: opcoes.fundo ? 0 : 0.6,
-    clearcoatRoughness: 0.22,
-    envMapIntensity: opcoes.fundo ? 0 : 1.25,
+    metalness: opcoes.fundo ? 0 : 0.78,
+    roughness: opcoes.fundo ? 0.62 : 0.26,
+    clearcoat: opcoes.fundo ? 0 : 0.78,
+    clearcoatRoughness: 0.15,
+    envMapIntensity: opcoes.fundo ? 0 : 1.42,
     specularIntensity: opcoes.fundo ? 0 : 1,
     emissive: c,
-    emissiveIntensity: opcoes.fundo ? 0 : 0.1,
+    emissiveIntensity: opcoes.fundo ? 0 : 0.09,
   });
   const dados: DadosDaPeca = { uAceso: { value: 1 } };
   m.userData = dados;
@@ -118,8 +121,9 @@ export function criarMaterial(cor: string, opcoes: { fundo?: boolean } = {}): Me
         float dist = abs(dot(vMundo.xy, uDirecao) - uVarredura);
         float faixa = exp(-dist * dist * 26.) + .45 * exp(-pow(abs(dist - .34), 2.) * 160.);
         totalEmissiveRadiance += mix(diffuseColor.rgb, vec3(1.), .6) * faixa * uAceso * ${opcoes.fundo ? "0." : "1.1"};
-        float borda = pow(1. - clamp(dot(normalize(vViewPosition), normal), 0., 1.), 3.2);
-        totalEmissiveRadiance += uContorno * borda * mix(.1, 1., uAceso)${opcoes.fundo ? " * .16" : ""};`,
+        float borda = pow(1. - clamp(dot(normalize(vViewPosition), normal), 0., 1.), 2.9);
+        vec3 corBorda = mix(uContorno, vec3(.78, .66, 1.) * .38, .28);
+        totalEmissiveRadiance += corBorda * borda * mix(.12, 1.15, uAceso)${opcoes.fundo ? " * .16" : ""};`,
       );
   };
   m.customProgramCacheKey = () => (opcoes.fundo ? "titania-fundo" : "titania");

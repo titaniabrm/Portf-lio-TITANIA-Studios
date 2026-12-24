@@ -10,6 +10,7 @@ import { estado } from "@/palco/coreografia";
 import { Rodape } from "./Casca";
 import { Comparador } from "./Comparador";
 import { Ampliavel, GaleriaAmpliavel, Imagem, Video } from "./Midia";
+import { Animacoes, Filme } from "./Movimento";
 import { Cadeia, Comandos, MesmaTela, Portao } from "./Portao";
 import { usePreferencias } from "./Preferencias";
 import { Titulo } from "./Titulo";
@@ -20,14 +21,17 @@ const DEMOS: Record<Demonstracao, () => React.ReactNode> = {
   interface: () => <MesmaTela />,
   comandos: () => <Comandos />,
   cadeia: () => <Cadeia />,
+  animacoes: () => <Animacoes />,
 };
 
-/** Tamanho no mosaico conforme a proporção: retratos ocupam menos colunas. */
+/** Tamanho no mosaico conforme a proporção: retratos ocupam menos colunas e panorâmicas preservam enquadramento. */
 function porte(arquivo: string, i: number): { t: "largo" | "meio" | "alto"; p: string } {
   const { w, h } = dadosDaMidia(arquivo);
   const r = w / h;
   if (r < 0.85) return { t: "alto", p: `${w} / ${h}` };
-  return { t: i % 5 === 0 ? "largo" : "meio", p: i % 5 === 0 ? `${w} / ${h}` : "16 / 10" };
+  if (i % 5 === 0) return { t: "largo", p: `${w} / ${h}` };
+  if (r > 2.15) return { t: "meio", p: "16 / 8.5" };
+  return { t: "meio", p: "16 / 10" };
 }
 
 /** A capa preenche a tela: numa foto larga, quem manda na largura necessária é a altura da janela. */
@@ -94,6 +98,15 @@ export function Projeto({ slug }: { slug: string }) {
               </div>
             </dl>
           </section>
+
+          {p.filme && (
+            <section className="py-[clamp(3rem,9vh,6rem)]">
+              <Titulo as="h2" className="t2 faixa mb-10">
+                {t(PAGINA.videos)}
+              </Titulo>
+              <Filme filme={p.filme} />
+            </section>
+          )}
 
           {Demo && (
             <section className="faixa py-[clamp(3rem,9vh,6rem)]">

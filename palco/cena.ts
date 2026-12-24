@@ -21,8 +21,9 @@ import {
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import marca from "@/conteudo/marca.json";
+import { Boneco } from "./boneco";
 import { aproximar, estado, medirPoses, novaPose, poseEm } from "./coreografia";
-import { Aparelhos, ModeloDoProjeto, soltarTexturas, TelaDaGaleria } from "./dispositivos";
+import { Aparelhos, definirAnisotropia, ModeloDoProjeto, soltarTexturas, TelaDaGaleria } from "./dispositivos";
 import { Acabamento, Feixes, Lascas } from "./efeitos";
 import { carregarReflexos, criarMaterial, uniformes } from "./luz";
 import { Simbolo, type Alvo } from "./pecas";
@@ -60,6 +61,7 @@ export class Cena {
   private feixes: Feixes | null = null;
   private fundo = new Group();
   private modelo: ModeloDoProjeto | null = null;
+  private boneco: Boneco | null = null;
   private reflexos: CompressedCubeTexture | null = null;
   private chave = new DirectionalLight("#efe7ff", 1.7);
   private contraluz = new DirectionalLight("#5a3cff", 2);
@@ -78,6 +80,7 @@ export class Cena {
   private telaDom: Vigiado | null = null;
   private aparelhosDom: Vigiado | null = null;
   private modeloDom: Vigiado | null = null;
+  private bonecoDom: Vigiado | null = null;
   private pesos = new Map<number, Alvo>();
   private pesoTela = 0;
   private olheiro: IntersectionObserver;
@@ -125,6 +128,7 @@ export class Cena {
     this.nivel = fixo ?? detectado;
     this.automatica = fixo === null;
     this.renderer = new WebGLRenderer({ canvas, context: gl, antialias: true, powerPreference: "high-performance" });
+    definirAnisotropia(this.renderer.capabilities.getMaxAnisotropy());
     // Conferir erros de shader obriga a CPU a esperar a placa: só vale durante o desenvolvimento.
     this.renderer.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
     this.renderer.setClearColor(FUNDO, 1);
@@ -146,7 +150,7 @@ export class Cena {
       (es) => {
         for (const e of es) {
           const el = e.target as HTMLElement;
-          const v = this.pecasDom.get(el)?.v ?? [this.telaDom, this.aparelhosDom, this.modeloDom].find((x) => x?.el === el);
+          const v = this.pecasDom.get(el)?.v ?? [this.telaDom, this.aparelhosDom, this.modeloDom, this.bonecoDom].find((x) => x?.el === el);
           if (v) v.visivel = e.isIntersecting;
         }
       },
@@ -173,6 +177,8 @@ export class Cena {
     this.eventos.etapa(2);
     this.simbolo = new Simbolo(gltf.scene, true);
     this.cena.add(this.simbolo.objeto);
+    await folga();
+    if (!this.viva) return;
     this.montarFundo();
     this.redimensionar();
     await folga();
@@ -183,7 +189,11 @@ export class Cena {
     this.renderer.setRenderTarget(null);
     await pronto;
     if (!this.viva) return;
+    await folga();
+    if (!this.viva) return;
     await this.acabamento?.preparar(this.renderer);
+    if (!this.viva) return;
+    await folga();
     if (!this.viva) return;
     this.aquecer();
     this.inicio = this.anterior = performance.now();
@@ -202,11 +212,11 @@ export class Cena {
       o.frustumCulled = false;
     });
     const a = AJUSTES[this.nivel];
-    const alvo = a.pos ? new WebGLRenderTarget(16, 16, { type: HalfFloatType, samples: a.amostras }) : null;
+    const alvo = new WebGLRenderTarget(16, 16, a.pos ? { type: HalfFloatType, samples: a.amostras } : {});
     this.renderer.setRenderTarget(alvo);
     this.renderer.render(this.cena, this.camera);
     this.renderer.setRenderTarget(null);
-    alvo?.dispose();
+    alvo.dispose();
     for (const [o, visivel, recorta] of antes) {
       o.visible = visivel;
       o.frustumCulled = recorta;
@@ -293,13 +303,15 @@ export class Cena {
     this.aparelhosDom = apar && { el: apar, visivel: false };
     const modelo = document.querySelector<HTMLElement>("[data-modelo]");
     this.modeloDom = modelo && { el: modelo, visivel: false };
+    const boneco = document.querySelector<HTMLElement>("[data-boneco]");
+    this.bonecoDom = boneco && { el: boneco, visivel: false };
     if (apar && !this.aparelhos) {
       this.aparelhos = new Aparelhos();
       this.cena.add(this.aparelhos.objeto);
       // Fora do carregamento inicial (veio de outra página): aquece assim que houver folga.
       if (this.inicio) setTimeout(() => this.viva && this.aquecer(), 400);
     }
-    for (const el of [...this.pecasDom.keys(), tela, apar, modelo]) if (el) this.olheiro.observe(el);
+    for (const el of [...this.pecasDom.keys(), tela, apar, modelo, boneco]) if (el) this.olheiro.observe(el);
     this.sujo = 4;
   }
 
@@ -324,6 +336,10 @@ export class Cena {
       const alvo = e.target as Element;
       if (alvo.closest("a,button,input,select,summary")) return;
       if (alvo.closest("[data-arraste]")) estado.giro.segurando = true;
+      if (alvo.closest('[data-pose="capa"],[data-pose="fim"]')) {
+        estado.brilho++;
+        this.sujo = 4;
+      }
       if (estado.soltas) this.pegar(e);
     });
     const largar = () => {
@@ -405,9 +421,10 @@ export class Cena {
     const passo = calmo ? 1 : dt;
     if (calmo) {
       const g = estado.giro;
-      const agoraE = `${estado.tela}|${estado.remontar}|${estado.novidade}|${estado.soltas}|${estado.aparelhos?.notebook}|${estado.brilho}`;
+      const agoraE = `${estado.tela}|${estado.remontar}|${estado.novidade}|${estado.soltas}|${estado.aparelhos?.notebook}|${estado.brilho}|${estado.boneco?.nome}`;
       const girando = g.segurando || Math.abs(g.vx) + Math.abs(g.vy) + Math.abs(g.x) > 0.01;
-      if (y !== this.ultimoY || girando || this.segurada >= 0 || agoraE !== this.assinatura) this.sujo = 12;
+      const encenando = this.bonecoDom?.visivel && estado.boneco?.tocando;
+      if (y !== this.ultimoY || girando || encenando || this.segurada >= 0 || agoraE !== this.assinatura) this.sujo = 12;
       this.assinatura = agoraE;
       this.ultimoY = y;
       if (this.sujo-- <= 0) return;
@@ -526,6 +543,27 @@ export class Cena {
       this.modelo.atualizar(passo, presenca, altura);
     }
 
+    // Boneco que toca as animações do jogo
+    if (this.bonecoDom?.visivel && !this.boneco) {
+      this.boneco = new Boneco(() => this.viva && this.aquecer());
+      this.cena.add(this.boneco.objeto);
+    }
+    if (this.boneco) {
+      const d = this.bonecoDom;
+      let presenca = 0;
+      let altura = 1;
+      let largura = 1;
+      if (d?.visivel && estado.boneco) {
+        const a = this.lerRetangulo(d.el, 0.5, 0.95);
+        presenca = a.peso;
+        altura = a.a * 0.86;
+        largura = a.l * 0.96;
+        this.boneco.objeto.position.set(a.x, a.y, 0);
+        this.boneco.objeto.rotation.set(0.17 + g.x - this.ponteiro.y * 0.05, this.boneco.giro + g.y + this.ponteiro.x * 0.14 + Math.sin(tempo * 0.35) * 0.09 * vaga, 0);
+      }
+      this.boneco.atualizar(passo, dt, presenca, altura, largura, calmo);
+    }
+
     // Página 404
     if (estado.soltas) {
       if (estado.remontar !== this.remontarVisto) {
@@ -562,10 +600,12 @@ export class Cena {
 
     const { luz } = pose;
     const presente = MathUtils.clamp(estado.montagem * 3, 0, 1);
-    this.chave.intensity = 1.7 * luz * presente;
-    this.contraluz.intensity = 2 * (0.4 + 0.6 * luz);
-    this.lateral.intensity = 0.4 * luz;
-    this.cena.environmentIntensity = 0.35 + 0.65 * luz;
+    this.chave.position.set(-3 + this.ponteiro.x * 2.4, 5 + this.ponteiro.y * 1.8, 7);
+    this.lateral.position.set(-7 - this.ponteiro.x * 1.4, -1 - this.ponteiro.y * 1.2, 1.5);
+    this.chave.intensity = 1.85 * luz * presente;
+    this.contraluz.intensity = 2.25 * (0.4 + 0.6 * luz);
+    this.lateral.intensity = 0.55 * luz;
+    this.cena.environmentIntensity = 0.42 + 0.68 * luz;
     this.cena.environmentRotation.set(this.ponteiro.y * 0.25, tempo * 0.03 * vaga + this.ponteiro.x * 0.5, 0);
     this.lascas?.atualizar(calmo ? 0 : tempo, mouse ? this.ponteiroMundo.x : 99, mouse ? this.ponteiroMundo.y : 99, 0.3 + 0.4 * luz);
     this.feixes?.atualizar(calmo ? 0 : tempo, pose.feixes + (1 - estado.montagem) * 0.6);
@@ -610,6 +650,7 @@ export class Cena {
     this.lascas?.dispose();
     this.feixes?.dispose();
     this.modelo?.dispose();
+    this.boneco?.dispose();
     this.reflexos?.dispose();
     this.chave.shadow.map?.dispose();
     soltarTexturas();

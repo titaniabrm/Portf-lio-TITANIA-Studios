@@ -71,7 +71,7 @@ export const PROJETOS: Projeto[] = [
       { pt: "Economia com salário por patente, loja, garagem e caixa eletrônico", en: "Economy with rank-based pay, shop, garage and cash machine" },
     ],
     tecnologias: ["Roblox Studio", "Luau", "Blender"],
-    capa: jogo("fotos/patio-tribuna", "Pátio de formaturas com três mastros, tribuna de honra e campos de formação", "Parade ground with three flagpoles, an honour stand and formation fields"),
+    capa: jogo("fotos/patio-tribuna", "Pátio de formaturas com três mastros, tribuna de honra e campos de formação", "Parade ground with three flagpoles, an honor stand and formation fields"),
     capaEmPe: "roblox/fotos/patio-tribuna-em-pe",
     galeria: [
       jogo("fotos/portao-recrutamento", "Portão de recrutamento com placa que informa abertura por terceiro sargento ou superior", "Recruitment gate with a sign stating it opens for third sergeants and above", { pt: "Portão de recrutamento: civis a pé, abertura por 3º sargento.", en: "Recruitment gate: civilians on foot, opened by a third sergeant." }),
@@ -80,6 +80,17 @@ export const PROJETOS: Projeto[] = [
       jogo("fotos/cabana-fachada", "Cabana de madeira com neve e luzes de Natal, ao lado do trenó do Papai Noel", "Snowy log cabin with Christmas lights, next to Santa's sleigh", { pt: "Cabana de Natal, de onde sai o trenó para a ilha.", en: "Christmas cabin, where the sleigh to the island departs." }),
       jogo("fotos/quartel-reuniao", "Sala de reunião do quartel com mesa longa, quadro de briefing, bandeira e púlpito", "Meeting room at headquarters with a long table, briefing board, flag and lectern", { pt: "Sala de reunião do Quartel Central.", en: "Meeting room at headquarters." }),
     ],
+    filme: {
+      arquivo: "roblox/filme/entrada",
+      titulo: { pt: "Entrada do jogo: carregamento, despertar no quarto e saída para a cidade", en: "Entering the game: loading, waking up in the bedroom and walking out into the city" },
+      duracao: 40.4,
+      capitulos: [
+        { em: 0, nome: { pt: "Carregamento", en: "Loading" } },
+        { em: 11.6, nome: { pt: "Despertar", en: "Waking up" } },
+        { em: 26.4, nome: { pt: "Quarto", en: "Bedroom" } },
+        { em: 37.6, nome: { pt: "Cidade", en: "City" } },
+      ],
+    },
     creditos: [
       COMUNIDADE,
       { pt: "Sistemas de terceiros: HD Admin e ProfileService. Os veículos da cidade vêm de kits e modelos de terceiros.", en: "Third-party systems: HD Admin and ProfileService. City vehicles come from third-party kits and models." },
@@ -138,7 +149,7 @@ export const PROJETOS: Projeto[] = [
     tipo: { pt: "Construção e cerimônia", en: "Build and ceremony system" },
     resumo: {
       pt: "Dois palanques, tribuna de honra e lugar marcado para 168 militares em formação.",
-      en: "Two stands, an honour tribune and marked positions for 168 soldiers in formation.",
+      en: "Two stands, an honor tribune and marked positions for 168 soldiers in formation.",
     },
     descricao: {
       pt: "O pátio foi projetado no Blender, com planta cotada, antes de existir no jogo. Além da construção, ele tem um painel de cerimônia que controla bandeira, música, microfone e uma noite que só quem está no pátio vê.",
@@ -163,13 +174,13 @@ export const PROJETOS: Projeto[] = [
       { pt: "Noite de cerimônia que se encerra sozinha", en: "Ceremony night that ends by itself" },
     ],
     tecnologias: ["Blender", "Python", "Roblox Studio", "Luau"],
-    capa: jogo("fotos/patio-frente", "Pátio de formaturas visto do portão, com o brasão no piso, três mastros e a tribuna de honra ao fundo", "Parade ground seen from the gate, with the crest on the floor, three flagpoles and the honour stand behind"),
+    capa: jogo("fotos/patio-frente", "Pátio de formaturas visto do portão, com o brasão no piso, três mastros e a tribuna de honra ao fundo", "Parade ground seen from the gate, with the crest on the floor, three flagpoles and the honor stand behind"),
     capaEmPe: "roblox/fotos/patio-frente-em-pe",
     galeria: [
       planta("patio-planta", "Planta cotada do pátio com palanques, campos de formação e arquibancadas", "Dimensioned plan with stands, formation fields and bleachers", { pt: "Planta cotada, aprovada antes da obra.", en: "Dimensioned plan, approved before building." }),
       planta("patio-noite", "Cerimônia noturna com a tropa formada e o palanque iluminado", "Night ceremony with troops in formation and a lit stand", { pt: "Estudo da cerimônia noturna.", en: "Night ceremony study." }),
-      jogo("fotos/patio-tribuna", "Tribuna de honra e mastros vistos do campo de formação", "Honour tribune and flagpoles seen from the formation field", { pt: "Vista do campo de formação, já no jogo.", en: "View from the formation field, in the game." }),
-      jogo("fotos/patio-tribuna-de-perto", "Tribuna de honra com brasão iluminado, poltronas verdes e cordão de isolamento", "Honour tribune with a lit crest, green armchairs and a rope barrier", { pt: "Tribuna de honra, de perto.", en: "The honour tribune up close." }),
+      jogo("fotos/patio-tribuna", "Tribuna de honra e mastros vistos do campo de formação", "Honor tribune and flagpoles seen from the formation field", { pt: "Vista do campo de formação, já no jogo.", en: "View from the formation field, in the game." }),
+      jogo("fotos/patio-tribuna-de-perto", "Tribuna de honra com brasão iluminado, poltronas verdes e cordão de isolamento", "Honor tribune with a lit crest, green armchairs and a rope barrier", { pt: "Tribuna de honra, de perto.", en: "The honor tribune up close." }),
       planta("patio-aerea", "Vista aérea do projeto com palanques, jardins e arquibancadas", "Aerial view of the design with stands, gardens and bleachers"),
     ],
     comparacoes: [
@@ -189,18 +200,18 @@ export const PROJETOS: Projeto[] = [
     status: "em-testes",
     categorias: ["roblox", "construcoes", "sistemas", "interfaces"],
     nome: { pt: "Arena de PvP", en: "PvP Arena" },
-    tipo: { pt: "Mapa de combate e arsenal", en: "Combat map and armoury" },
+    tipo: { pt: "Mapa de combate e arsenal", en: "Combat map and armory" },
     resumo: {
       pt: "Uma arena simétrica com ruínas, trincheiras e contêineres, e doze armas próprias retiradas no balcão.",
       en: "A symmetrical arena with ruins, trenches and containers, plus twelve custom weapons picked up at the counter.",
     },
     descricao: {
       pt: "A arena nasceu como planta: rotas, coberturas e linhas de tiro foram validadas por cálculo antes da modelagem. O arsenal fica na guarita, e cada arma tem alcance, cadência e peso próprios.",
-      en: "The arena began as a plan: routes, cover and sight lines were checked by calculation before modelling. The armoury sits in the gatehouse, and each weapon has its own range, fire rate and weight.",
+      en: "The arena began as a plan: routes, cover and sight lines were checked by calculation before modeling. The armory sits in the gatehouse, and each weapon has its own range, fire rate and weight.",
     },
     participacao: {
       pt: "Desenho do mapa, modelagem da arena e das armas, equilíbrio, poses R6, tela do arsenal e regras no servidor.",
-      en: "Map design, arena and weapon modelling, balancing, R6 poses, the armoury screen and server rules.",
+      en: "Map design, arena and weapon modeling, balancing, R6 poses, the armory screen and server rules.",
     },
     problema: {
       pt: "Superfícies sobrepostas piscavam na tela, e os modelos antigos eram simples demais para uma área vista tão de perto.",
@@ -221,9 +232,9 @@ export const PROJETOS: Projeto[] = [
     capaEmPe: "roblox/fotos/arena-do-alto-em-pe",
     galeria: [
       jogo("fotos/arena-trincheira", "Trincheira com sacos de areia e cobertura de toras, com o caminhão e o jipe ao fundo", "Trench with sandbags and a log roof, with the truck and the jeep behind", { pt: "Trincheira, entre o caminhão e as ruínas.", en: "The trench, between the truck and the ruins." }),
-      jogo("interface/arsenal", "Tela do arsenal com fuzil selecionado e barras de dano, cadência e alcance", "Armoury screen with a rifle selected and bars for damage, fire rate and range", { pt: "Tela do arsenal: escolha por classe e números reais da arma.", en: "Armoury screen: choose by class and see the weapon's real numbers." }),
+      jogo("interface/arsenal", "Tela do arsenal com fuzil selecionado e barras de dano, cadência e alcance", "Armory screen with a rifle selected and bars for damage, fire rate and range", { pt: "Tela do arsenal: escolha por classe e números reais da arma.", en: "Armory screen: choose by class and see the weapon's real numbers." }),
       jogo("fotos/arena-caminhao", "Caminhão militar abandonado diante do prédio em ruínas", "Abandoned army truck in front of the ruined building", { pt: "Caminhão que serve de cobertura.", en: "The truck doubles as cover." }),
-      jogo("fotos/arena-reserva", "Balcão da reserva de armamento com armas expostas na parede", "Armoury counter with weapons on display", { pt: "Reserva de armamento.", en: "Armoury counter." }),
+      jogo("fotos/arena-reserva", "Balcão da reserva de armamento com armas expostas na parede", "Armory counter with weapons on display", { pt: "Reserva de armamento.", en: "Armory counter." }),
       jogo("fotos/arena-ruinas", "Prédio em ruínas com tijolo aparente ao lado de contêineres empilhados", "Ruined building with exposed brick next to stacked containers", { pt: "Posto central.", en: "Central post." }),
       planta("arena-armas-lado", "As doze armas da arena lado a lado", "The arena's twelve weapons side by side", { pt: "As doze armas.", en: "The twelve weapons." }),
       jogo("fotos/arena-torre", "Torre de vigia sobre um jipe camuflado, com o prédio em ruínas ao fundo", "Watchtower above a camouflaged jeep, with the ruined building behind", { pt: "Torre de vigia, com o jipe logo abaixo.", en: "Watchtower, with the jeep right below." }),
@@ -310,7 +321,7 @@ export const PROJETOS: Projeto[] = [
     },
     descricao: {
       pt: "A IMP Store vende produtos digitais para quem usa Discord. O catálogo, os cupons, a conta e o histórico de pedidos seguem a mesma linguagem visual: preto, vermelho e títulos inclinados.",
-      en: "IMP Store sells digital products to Discord users. Catalogue, coupons, account and order history share one visual language: black, red and slanted headlines.",
+      en: "IMP Store sells digital products to Discord users. Catalog, coupons, account and order history share one visual language: black, red and slanted headlines.",
     },
     participacao: {
       pt: "Desenvolvimento do site e da interface, do computador ao celular.",
@@ -322,11 +333,11 @@ export const PROJETOS: Projeto[] = [
     },
     solucao: {
       pt: "A página responde a essas três perguntas antes do catálogo, e a conta do Discord substitui o cadastro.",
-      en: "The page answers those three questions before the catalogue, and a Discord account replaces sign-up.",
+      en: "The page answers those three questions before the catalog, and a Discord account replaces sign-up.",
     },
     funcionalidades: [
       { pt: "Entrada com a conta do Discord", en: "Sign-in with Discord" },
-      { pt: "Catálogo por categoria e página de cupons", en: "Catalogue by category and a coupons page" },
+      { pt: "Catálogo por categoria e página de cupons", en: "Catalog by category and a coupons page" },
       { pt: "Histórico de pedidos na conta", en: "Order history in the account" },
       { pt: "Escolha de cookies, com opção de recusar", en: "Cookie choices, including a decline option" },
     ],
@@ -413,8 +424,56 @@ export const PROJETOS: Projeto[] = [
     creditos: [COMUNIDADE],
   },
   {
-    slug: "bases-e-cidade",
+    slug: "animacoes-r6",
     ordem: 8,
+    destaque: false,
+    status: "concluido",
+    categorias: ["roblox", "sistemas"],
+    nome: { pt: "Animações R6", en: "R6 Animations" },
+    tipo: { pt: "Movimento calculado para o corpo do Roblox", en: "Computed movement for the Roblox body" },
+    resumo: {
+      pt: "Acordar, sentar, tomar café, atender no balcão e recarregar, em um corpo que não dobra braço nem perna.",
+      en: "Waking up, sitting, drinking coffee, serving and reloading, on a body that can't bend an arm or a leg.",
+    },
+    descricao: {
+      pt: "O personagem R6 tem seis peças rígidas. Em vez de tocar um arquivo de animação, o jogo calcula onde cada peça deve estar a cada quadro, olhando para a cama, o banco ou o chão que existe ali.",
+      en: "The R6 character has six rigid pieces. Instead of playing an animation file, the game works out where each piece should be on every frame, based on the bed, the bench or the floor that is actually there.",
+    },
+    participacao: {
+      pt: "Poses, curvas de tempo, cálculo do corpo, contato com chão e móveis e sincronia entre jogadores.",
+      en: "Poses, timing curves, body calculation, contact with floor and furniture, and sync between players.",
+    },
+    problema: {
+      pt: "O braço do R6 é curto e não dobra. A mão que precisa chegar à boca, ao chão ou ao carregador quase sempre para no ar.",
+      en: "The R6 arm is short and doesn't bend. A hand that has to reach the mouth, the floor or a magazine almost always stops in mid-air.",
+    },
+    solucao: {
+      pt: "O corpo inteiro paga a diferença: o tronco gira, o ombro cede um pouco e o quadril recua. Um cálculo de contato impede que as peças atravessem o piso ou o assento.",
+      en: "The whole body makes up the difference: the torso turns, the shoulder gives a little and the hips move back. A contact check keeps the pieces from going through the floor or the seat.",
+    },
+    funcionalidades: [
+      { pt: "Pose escrita direto nas juntas, sem depender de animação publicada", en: "Poses written straight to the joints, with no published animation needed" },
+      { pt: "Adaptação à altura da cama, ao encosto do banco e ao desnível do chão", en: "Adapts to bed height, bench backrest and uneven floor" },
+      { pt: "Todos veem o mesmo gesto no mesmo instante, pelo relógio do servidor", en: "Everyone sees the same gesture at the same moment, on the server clock" },
+      { pt: "Cede a vez quando o jogador pega uma arma ou começa outra ação", en: "Steps aside when the player draws a weapon or starts another action" },
+    ],
+    tecnologias: ["Roblox Studio", "Luau", "Blender"],
+    capa: { arquivo: "arte/animacoes-r6", alt: { pt: "Boneco R6 violeta descendo da cama, com as mãos apoiadas no colchão", en: "Violet R6 figure getting out of bed with its hands on the mattress" }, origem: "projeto" },
+    capaEmPe: "arte/animacoes-r6-em-pe",
+    galeria: [
+      planta("poses-arena", "Quatro poses do soldado R6 com fuzil: descansar, mirar, recarregar e agachar", "Four poses of the R6 soldier with a rifle: rest, aim, reload and crouch", { pt: "Folha de poses da arena: descansar, mirar, recarregar e agachar.", en: "Arena pose sheet: rest, aim, reload and crouch." }),
+      jogo("fotos/entrada-olhos", "Visão de quem abre os olhos na cama e vê o ventilador de teto", "View from the bed, opening the eyes to a ceiling fan", { pt: "Abrir os olhos, em primeira pessoa.", en: "Opening the eyes, in first person." }),
+      jogo("fotos/entrada-quarto", "Personagem de pé no quarto, ao lado da cama", "Character standing in the bedroom next to the bed", { pt: "De pé, antes de sair do quarto.", en: "On their feet, before leaving the room." }),
+    ],
+    demonstracao: "animacoes",
+    creditos: [
+      COMUNIDADE,
+      { pt: "Aqui estão só os movimentos feitos sob medida para o EB. O jogo também usa pacotes de animação de terceiros em treinos e em parte das armas.", en: "Only the movements made specifically for EB are shown here. The game also uses third-party animation packs for training and for some weapons." },
+    ],
+  },
+  {
+    slug: "bases-e-cidade",
+    ordem: 9,
     destaque: false,
     status: "concluido",
     categorias: ["roblox", "construcoes"],
@@ -430,7 +489,7 @@ export const PROJETOS: Projeto[] = [
     },
     participacao: {
       pt: "Reforma dos interiores e fachadas, iluminação, mobiliário e comportamento dos personagens.",
-      en: "Interior and façade renovation, lighting, furniture and character behaviour.",
+      en: "Interior and façade renovation, lighting, furniture and character behavior.",
     },
     problema: {
       pt: "A base BIP parecia estourada de luz, e o Quartel Central carregava milhares de peças que ninguém notava.",
@@ -459,7 +518,7 @@ export const PROJETOS: Projeto[] = [
   },
   {
     slug: "interfaces-do-eb",
-    ordem: 9,
+    ordem: 10,
     destaque: false,
     status: "no-ar",
     categorias: ["interfaces", "design", "roblox"],
@@ -505,7 +564,7 @@ export const PROJETOS: Projeto[] = [
   },
   {
     slug: "bot-do-discord",
-    ordem: 10,
+    ordem: 11,
     destaque: false,
     status: "concluido",
     categorias: ["discord", "automacoes", "sistemas"],

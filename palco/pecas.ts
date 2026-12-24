@@ -178,9 +178,9 @@ export class Simbolo {
       const aceso = 1 - p.apagar * (1 - (alvo?.peso ?? 0));
       const { material } = peca.malha;
       material.color.copy(peca.cor).multiplyScalar(aceso);
-      material.emissiveIntensity = 0.07 * aceso;
-      material.envMapIntensity = 1.25 * aceso;
-      material.clearcoat = 0.6 * aceso;
+      material.emissiveIntensity = 0.08 * aceso;
+      material.envMapIntensity = 1.45 * aceso;
+      material.clearcoat = 0.78 * aceso;
       (material.userData as DadosDaPeca).uAceso.value = aceso;
 
       peca.malha.position.copy(pos).add(peca.solto);

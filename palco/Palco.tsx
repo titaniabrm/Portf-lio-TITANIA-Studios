@@ -97,11 +97,19 @@ export function Palco() {
         });
     };
     // Primeiro o texto aparece, depois a cena começa a carregar.
-    const id = "requestIdleCallback" in window ? requestIdleCallback(comecar, { timeout: 600 }) : setTimeout(comecar, 120);
+    // Sem abertura rodando em telas de toque, espera uma folga maior para não disputar CPU na primeira pintura.
+    const esperaAbertura = document.documentElement.dataset.abertura === "sim";
+    const atraso = esperaAbertura ? 0 : 200;
+    let ocioso: number | null = null;
+    const id = setTimeout(() => {
+      if (cancelado) return;
+      if (!esperaAbertura && "requestIdleCallback" in window) ocioso = requestIdleCallback(comecar, { timeout: 500 });
+      else comecar();
+    }, atraso);
     return () => {
       cancelado = true;
-      if ("cancelIdleCallback" in window) cancelIdleCallback(id as number);
-      else clearTimeout(id as number);
+      clearTimeout(id);
+      if (ocioso !== null && "cancelIdleCallback" in window) cancelIdleCallback(ocioso);
       if (quadro) gsap.ticker.remove(quadro);
       cena.current?.dispose();
       cena.current = null;

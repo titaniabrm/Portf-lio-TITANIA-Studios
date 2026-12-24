@@ -29,7 +29,7 @@ const { values: o } = parseArgs({
     calmo: { type: "boolean", default: false },
   },
 });
-const ALTURA = { 320: 640, 360: 800, 390: 844, 430: 932, 768: 1024, 1024: 1366, 1366: 768, 1440: 900, 1920: 1080, 2560: 1440, 3440: 1440 };
+const ALTURA = { 320: 640, 360: 800, 390: 844, 430: 932, 768: 1024, 1024: 1366, 1366: 768, 1440: 900, 1920: 1080, 2560: 1440, 3440: 1440, 3840: 2160 };
 const nome = (o.rota.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "inicio") + (o.sem3d ? "-sem3d" : "");
 const dir = path.resolve(import.meta.dirname, "..", o.pasta, nome);
 await mkdir(dir, { recursive: true });

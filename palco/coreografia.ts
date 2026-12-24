@@ -7,8 +7,11 @@
  *   data-tela             a tela 3D da galeria ocupa este retângulo
  *   data-aparelhos        os aparelhos 3D ocupam este retângulo
  *   data-modelo           um modelo GLB do projeto aparece neste retângulo
+ *   data-boneco           o boneco R6 que toca as animações do jogo fica neste retângulo
  *   data-arraste          arrastar aqui gira o objeto que estiver em cena
  */
+
+import type { NomeAnimacao } from "./boneco";
 
 export interface Pose {
   /** Posição em fração da meia-tela: -1 esquerda, 1 direita; 1 topo, -1 base. */
@@ -77,6 +80,10 @@ export const estado = {
   tela: null as string | null,
   /** Capturas dos aparelhos 3D da página de projeto. */
   aparelhos: null as { notebook: string; celular: string; monitor?: string } | null,
+  /** Animação escolhida para o boneco R6. */
+  boneco: null as { nome: NomeAnimacao; tocando: boolean } | null,
+  /** Os arquivos do boneco não chegaram: a página mostra as fotos no lugar. */
+  bonecoFalhou: false,
   /** Página 404: as peças podem ser puxadas uma a uma. */
   soltas: false,
   remontar: 0,

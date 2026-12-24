@@ -72,7 +72,7 @@ export function Galeria() {
                 }}
               >
                 <figure className="moldura" style={{ aspectRatio: "16 / 10" }}>
-                  <Imagem arquivo={p.capa.arquivo} alt={null} tamanhos="100vw" />
+                  <Imagem arquivo={p.capa.arquivo} alt={null} tamanhos="(min-width: 900px) 1px, calc(100vw - 2.5rem)" />
                 </figure>
                 <span className="item-nome">{t(p.nome)}</span>
                 <span className="item-linha miudo">

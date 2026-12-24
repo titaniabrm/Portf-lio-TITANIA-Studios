@@ -15,11 +15,12 @@ export function Imagem({ arquivo, alt, tamanhos = "100vw", prioridade = false, c
   return (
     <picture>
       {emPe && <source media="(max-width: 767px)" type="image/avif" srcSet={conjunto(emPe, "avif")} sizes="100vw" />}
+      {emPe && <source media="(max-width: 767px)" type="image/webp" srcSet={conjunto(emPe, "webp")} sizes="100vw" />}
       <source type="image/avif" srcSet={conjunto(arquivo, "avif")} sizes={tamanhos} />
       <source type="image/webp" srcSet={conjunto(arquivo, "webp")} sizes={tamanhos} />
       <img
         className={className}
-        src={urlDaMidia(arquivo, 960)}
+        src={urlDaMidia(arquivo, 1600)}
         width={m.w}
         height={m.h}
         alt={alt ? t(alt) : ""}
@@ -42,6 +43,7 @@ const ContextoGaleria = createContext<Galeria | null>(null);
 export function GaleriaAmpliavel({ imagens, children }: { imagens: DadosImagem[]; children: ReactNode }) {
   const { t } = usePreferencias();
   const [atual, setAtual] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(false);
   const ref = useRef<HTMLDialogElement>(null);
   const segurar = (sim: boolean) => {
     travarRolagem(sim);
@@ -51,11 +53,15 @@ export function GaleriaAmpliavel({ imagens, children }: { imagens: DadosImagem[]
   useEffect(() => () => segurar(false), []);
   const abrir = useCallback((i: number) => {
     setAtual(i);
+    setZoom(false);
     segurar(true);
     ref.current?.showModal();
   }, []);
   const valor = useMemo(() => ({ abrir }), [abrir]);
-  const mover = (d: number) => setAtual((i) => (i === null ? i : (i + d + imagens.length) % imagens.length));
+  const mover = (d: number) => {
+    setZoom(false);
+    setAtual((i) => (i === null ? i : (i + d + imagens.length) % imagens.length));
+  };
   const im = atual === null ? null : imagens[atual];
 
   return (
@@ -66,25 +72,44 @@ export function GaleriaAmpliavel({ imagens, children }: { imagens: DadosImagem[]
         className="lightbox"
         aria-label={t(UI.telaCheia)}
         data-lenis-prevent
+        data-zoom={zoom}
+        onClick={(e) => {
+          if (e.target === ref.current) ref.current?.close();
+        }}
         onClose={() => {
           setAtual(null);
+          setZoom(false);
           segurar(false);
         }}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") mover(1);
           if (e.key === "ArrowLeft") mover(-1);
+          if (e.key === "+" || e.key === "=") setZoom(true);
+          if (e.key === "-" || e.key === "0") setZoom(false);
         }}
       >
-        <div className="flex items-center justify-between px-[var(--margem)] py-3">
+        <div className="flex items-center justify-between gap-4 px-[var(--margem)] py-3">
           <span className="miudo" aria-live="polite">
             {atual !== null && t(UI.imagemDe).replace("{a}", String(atual + 1)).replace("{b}", String(imagens.length))}
           </span>
-          <button type="button" className="ferramenta px-2" onClick={() => ref.current?.close()}>
-            {t(UI.fechar)}
-          </button>
+          <div className="flex items-center gap-3">
+            <button type="button" className="escolha" aria-pressed={zoom} onClick={() => setZoom((z) => !z)}>
+              {t(zoom ? UI.reduzir : UI.ampliar)}
+            </button>
+            <button type="button" className="ferramenta px-2" onClick={() => ref.current?.close()}>
+              {t(UI.fechar)}
+            </button>
+          </div>
         </div>
-        <div className="min-h-0 px-[var(--margem)]">{im && <Imagem key={im.arquivo} arquivo={im.arquivo} alt={im.alt} prioridade />}</div>
-        <div className="flex items-center justify-between gap-6 px-[var(--margem)] py-4">
+        <div
+          className="lightbox-palco min-h-0 px-[var(--margem)]"
+          onClick={(e) => {
+            if ((e.target as Element).closest("img")) setZoom((z) => !z);
+          }}
+        >
+          {im && <Imagem key={im.arquivo} arquivo={im.arquivo} alt={im.alt} tamanhos={zoom ? "200vw" : "100vw"} prioridade />}
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-4 px-[var(--margem)] py-4">
           <p className="miudo max-w-[60ch]">{im && (im.legenda ? t(im.legenda) : t(im.alt))}</p>
           {imagens.length > 1 && (
             <div className="flex gap-2">
@@ -126,9 +151,25 @@ export function Video({ video, className }: { video: DadosVideo; className?: str
   const pausado = useRef(false);
   const m = dadosDaMidia(video.arquivo);
 
+  // Libera o buffer de vídeo do Chromium ao desmontar a página.
   useEffect(() => {
     const v = ref.current;
-    if (!v || calmo) return;
+    if (!v) return;
+    v.src = `/m/${m.id}.mp4`;
+    return () => {
+      v.pause();
+      v.removeAttribute("src");
+      v.load();
+    };
+  }, [m.id]);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (calmo) {
+      v.pause();
+      return;
+    }
     const o = new IntersectionObserver(
       ([e]) => {
         if (e?.isIntersecting && !pausado.current) v.play().catch(() => {});
@@ -142,7 +183,7 @@ export function Video({ video, className }: { video: DadosVideo; className?: str
 
   return (
     <div className={`moldura ${className ?? ""}`} style={{ aspectRatio: `${m.w} / ${m.h}` }}>
-      <video ref={ref} src={`/m/${m.id}.mp4`} poster={`/m/${m.id}.webp`} width={m.w} height={m.h} muted loop playsInline preload="none" aria-label={t(video.titulo)} onPlay={() => setTocando(true)} onPause={() => setTocando(false)} />
+      <video ref={ref} poster={`/m/${m.id}.webp`} width={m.w} height={m.h} muted loop playsInline preload="none" aria-label={t(video.titulo)} onPlay={() => setTocando(true)} onPause={() => setTocando(false)} />
       <button
         type="button"
         className="ferramenta absolute bottom-0 right-0 bg-preto/85 px-4 text-[0.9rem]"

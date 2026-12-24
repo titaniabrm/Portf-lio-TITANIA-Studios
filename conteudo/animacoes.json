@@ -1,0 +1,63 @@
+{
+ "posicao": 4000,
+ "giro": 30000,
+ "lista": {
+  "acordar": {
+   "inicio": 0,
+   "quadros": 129,
+   "fps": 10,
+   "partes": 6,
+   "volta": false,
+   "objeto": null
+  },
+  "banco": {
+   "inicio": 5418,
+   "quadros": 117,
+   "fps": 10,
+   "partes": 6,
+   "volta": true,
+   "objeto": null
+  },
+  "chao": {
+   "inicio": 10332,
+   "quadros": 206,
+   "fps": 20,
+   "partes": 6,
+   "volta": true,
+   "objeto": null
+  },
+  "cafe": {
+   "inicio": 18984,
+   "quadros": 47,
+   "fps": 10,
+   "partes": 7,
+   "volta": true,
+   "objeto": [
+    0,
+    4.6
+   ]
+  },
+  "atendente": {
+   "inicio": 21287,
+   "quadros": 129,
+   "fps": 10,
+   "partes": 7,
+   "volta": false,
+   "objeto": [
+    8.4,
+    11
+   ]
+  },
+  "arma": {
+   "inicio": 27608,
+   "quadros": 164,
+   "fps": 20,
+   "partes": 7,
+   "volta": false,
+   "objeto": [
+    0,
+    8.15
+   ]
+  }
+ }
+}

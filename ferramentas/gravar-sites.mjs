@@ -14,7 +14,7 @@ import path from "node:path";
 
 const RAIZ = path.resolve(import.meta.dirname, "..", "originais", "capturas");
 const [, , nomeSite, formato] = process.argv;
-const FORMATOS = { desktop: [1440, 900, 1], movel: [390, 844, 2] };
+const FORMATOS = { desktop: [1440, 900, 1.5], movel: [390, 844, 2] };
 const SITES = {
   eb: { url: "https://eb-da-nata-site.vercel.app/", pessoas: /alto comando|últimos a se alistar/i, destino: "login" },
   imp: { url: "https://imp-store.vercel.app/", pessoas: /quem já comprou/i, destino: "loja" },

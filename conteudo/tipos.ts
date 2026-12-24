@@ -53,7 +53,15 @@ export interface Telas {
   monitor?: string;
 }
 
-export type Demonstracao = "portao" | "interface" | "comandos" | "cadeia";
+/** Vídeo longo em formato de cinema, dividido em capítulos (tempos em segundos). */
+export interface Filme {
+  arquivo: string;
+  titulo: Texto;
+  duracao: number;
+  capitulos: { em: number; nome: Texto }[];
+}
+
+export type Demonstracao = "portao" | "interface" | "comandos" | "cadeia" | "animacoes";
 
 export interface Projeto {
   /** Vira a URL: /projetos/<slug> e /en/projects/<slug>. */
@@ -77,6 +85,7 @@ export interface Projeto {
   capaEmPe?: string;
   galeria: Imagem[];
   videos?: Video[];
+  filme?: Filme;
   comparacoes?: Comparacao[];
   telas?: Telas;
   demonstracao?: Demonstracao;

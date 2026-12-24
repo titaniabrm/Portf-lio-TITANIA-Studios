@@ -72,12 +72,14 @@ export class Acabamento {
       uniform sampler2D tCena, tBrilho; uniform float uTempo; varying vec2 vUv;
       float grao(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233)) + uTempo) * 43758.5453); }
       void main() {
-        vec3 c = texture2D(tCena, vUv).rgb + texture2D(tBrilho, vUv).rgb * .28;
-        vec3 alto = max(c - .8, 0.);
-        c = min(c, .8) + .2 * (1. - exp(-alto * 3.2));
+        vec3 c = texture2D(tCena, vUv).rgb + texture2D(tBrilho, vUv).rgb * .31;
+        vec3 alto = max(c - .82, 0.);
+        c = min(c, .82) + .18 * (1. - exp(-alto * 3.4));
+        float vinheta = 1. - smoothstep(.48, 1.38, length((vUv - .5) * vec2(1.18, 1.32)));
+        c *= mix(.84, 1., vinheta);
         gl_FragColor = vec4(c, 1.);
         #include <colorspace_fragment>
-        gl_FragColor.rgb += (grao(gl_FragCoord.xy) - .5) * .014;
+        gl_FragColor.rgb += (grao(gl_FragCoord.xy) - .5) * .012;
       }`,
       { tCena: { value: null }, tBrilho: { value: null }, uTempo: { value: 0 } },
     );

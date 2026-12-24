@@ -1,3 +1,4 @@
+import type { NomeAnimacao } from "@/palco/boneco";
 import type { Categoria, Imagem, Status, Texto } from "./tipos";
 
 /** Textos da interface e das seções. Cada entrada existe em português e inglês. */
@@ -42,6 +43,8 @@ export const UI = {
   direitos: t("Todos os direitos reservados.", "All rights reserved."),
   redes: t("Redes", "Social"),
   telaCheia: t("Abrir em tela cheia", "Open full screen"),
+  ampliar: t("Ampliar", "Zoom in"),
+  reduzir: t("Reduzir", "Zoom out"),
   anterior: t("Anterior", "Previous"),
   proxima: t("Próxima", "Next"),
   reproduzir: t("Reproduzir", "Play"),
@@ -194,7 +197,7 @@ export const PORTAO = {
   passos: {
     segurar: t("Segura o botão por 2,5 s", "Holds the button for 2.5 s"),
     distancia: t("O servidor confere a distância", "The server checks distance"),
-    time: t("Time autorizado", "Authorised team"),
+    time: t("Time autorizado", "Authorized team"),
     nivel: t("Patente mínima: 3º Sargento", "Minimum rank: 3rd Sergeant"),
   },
   recusado: t("Portão fechado. O civil recebe o aviso de que só 3º Sargento ou superior abre.", "Gate stays closed. The civilian is told that only a 3rd Sergeant or above can open it."),
@@ -252,6 +255,70 @@ export const CADEIA = {
   ],
 };
 
+export const MOVIMENTO = {
+  nome: t("Em movimento", "In motion"),
+  filmeTitulo: t("A entrada do EB da NATA", "Entering EB da NATA"),
+  filmeTexto: t(
+    "O carregamento vira cena, o personagem acorda no próprio quarto e sai para a cidade. É o que um civil vê antes de começar a jogar.",
+    "Loading becomes a scene, the character wakes up in their own room and walks out into the city. It is what a civilian sees before playing.",
+  ),
+  capitulos: t("Capítulos do vídeo", "Video chapters"),
+  telaCheia: t("Tela cheia", "Full screen"),
+  animacoesTitulo: t("Seis peças e nenhum cotovelo", "Six pieces and no elbows"),
+  animacoesTexto: t(
+    "O corpo R6 do Roblox não dobra braço nem perna. Para parecer natural, o movimento passa pelo corpo todo. Estes rodam com os números do próprio jogo.",
+    "Roblox's R6 body can't bend an arm or a leg. To look natural, movement has to travel through the whole body. These run on the game's own numbers.",
+  ),
+  escolha: t("Escolha a animação", "Choose an animation"),
+  dica: t("Arraste para girar.", "Drag to spin."),
+  girarEsquerda: t("Girar para a esquerda", "Spin left"),
+  girarDireita: t("Girar para a direita", "Spin right"),
+  animacoes: [
+    {
+      id: "acordar",
+      curto: t("Acordar", "Wake up"),
+      nome: t("Acordar na cama", "Waking up in bed"),
+      texto: t("Senta na beirada, busca o chão com os pés e levanta. A cena se ajusta à altura e à largura de cada beliche.", "Sits on the edge, finds the floor and stands up. The scene adapts to the height and width of each bunk."),
+      alt: t("Boneco R6 levantando de uma cama", "R6 figure getting out of bed"),
+    },
+    {
+      id: "banco",
+      curto: t("Sentar", "Sit"),
+      nome: t("Sentar no banco", "Sitting on a bench"),
+      texto: t("Mede o encosto antes de apoiar as costas. Depois respira, ajeita o peso e olha para os lados.", "Measures the backrest before leaning on it. Then it breathes, shifts its weight and looks around."),
+      alt: t("Boneco R6 sentado em um banco com encosto", "R6 figure sitting on a bench with a backrest"),
+    },
+    {
+      id: "chao",
+      curto: t("Sentar no chão", "Sit on the floor"),
+      nome: t("Sentar no chão", "Sitting on the floor"),
+      texto: t("As palmas procuram o chão atrás do corpo e as pernas descansam em V. Nenhuma peça atravessa o piso.", "The palms look for the floor behind the body and the legs rest in a V. No piece goes through the ground."),
+      alt: t("Boneco R6 sentado no chão, apoiado nas mãos", "R6 figure sitting on the floor, leaning on its hands"),
+    },
+    {
+      id: "cafe",
+      curto: t("Tomar café", "Drink coffee"),
+      nome: t("Tomar café", "Drinking coffee"),
+      texto: t("A xícara inclina até a borda encostar na boca, e a cabeça acompanha o gole.", "The cup tilts until its rim meets the mouth, and the head follows the sip."),
+      alt: t("Boneco R6 levando uma xícara à boca", "R6 figure raising a cup to its mouth"),
+    },
+    {
+      id: "atendente",
+      curto: t("Atender", "Serve"),
+      nome: t("Atender no balcão", "Serving at the counter"),
+      texto: t("Acena para o cliente, vira para a máquina, tira o café e entrega. Cada passo compensa o braço curto.", "Waves at the customer, turns to the machine, makes the coffee and hands it over. Each step makes up for the short arm."),
+      alt: t("Boneco R6 atendendo entre um balcão e uma máquina de café", "R6 figure serving between a counter and a coffee machine"),
+    },
+    {
+      id: "arma",
+      curto: t("Mirar e recarregar", "Aim and reload"),
+      nome: t("Mirar e recarregar", "Aiming and reloading"),
+      texto: t("As mãos seguem o fuzil, e não o contrário. O tronco gira para o braço esquerdo alcançar o carregador.", "The hands follow the rifle, not the other way round. The torso turns so the left arm can reach the magazine."),
+      alt: t("Boneco R6 mirando com um fuzil", "R6 figure aiming a rifle"),
+    },
+  ] satisfies { id: NomeAnimacao; curto: Texto; nome: Texto; texto: Texto; alt: Texto }[],
+};
+
 export const GALERIA = {
   titulo: t("Projetos", "Projects"),
   filtros: t("Filtrar projetos", "Filter projects"),
@@ -294,7 +361,7 @@ export const PERDIDA = {
 
 /** Artes mostradas na especialidade de design gráfico. */
 export const ARTES: (Imagem & { nome: Texto })[] = [
-  { arquivo: "arte/eb-logo", nome: t("Logotipo do jogo", "Game logo"), alt: t("Logotipo verde e dourado do Exército Brasileiro da Nata", "Green and gold Exército Brasileiro da Nata logo"), origem: "projeto" },
+  { arquivo: "arte/eb-logo", nome: t("Logotipo do jogo", "Game logo"), alt: t("Logotipo verde e dourado do Exército Brasileiro da NATA", "Green and gold Exército Brasileiro da NATA logo"), origem: "projeto" },
   { arquivo: "arte/passes", nome: t("Passes da loja", "Shop passes"), alt: t("Quatro emblemas circulares: Passe Operacional, Passe Elite, Moto Exclusiva e Rádio", "Four round badges: Operational Pass, Elite Pass, Exclusive Motorbike and Radio"), origem: "jogo" },
   { arquivo: "arte/cartaz-cafeteria", nome: t("Materiais da cafeteria", "Café print material"), alt: t("Folha com letreiro, cardápio e rótulos da cafeteria", "Sheet with the café's sign, menu and labels"), origem: "projeto" },
 ];

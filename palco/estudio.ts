@@ -24,13 +24,13 @@ export function criarReflexos(renderer: WebGLRenderer): WebGLRenderTarget {
   estudio.add(new Mesh(geoCeu, matCeu));
   lixo.push(geoCeu, matCeu);
 
-  caixa("#f3ecff", 13, 9, 2.6, -2, 8, 4); // principal, acima
-  caixa("#cbb6ff", 3.4, 1.5, 10, -8, 1, 4); // lateral esquerda, quase neutra
-  caixa("#6a4dff", 6, 1.8, 9, 9, 0, 1); // lateral azul
-  caixa("#54dfff", 10, 0.4, 10, 6.5, 1, -6); // fio de ciano atrás
-  caixa("#8b00ff", 3, 9, 1.2, 0, -8, 3); // rebatedor violeta
-  caixa("#ffffff", 4.5, 0.55, 7, -3.4, 2.4, 8); // risco branco frontal
-  caixa("#ffffff", 4, 3.2, 0.5, 4.5, 4.5, 7); // risco curto à direita
+  caixa("#f7f2ff", 15, 9.5, 2.4, -2, 8.2, 4.2); // principal, acima
+  caixa("#d6c2ff", 4.2, 1.4, 10.5, -8, 1.2, 4.2); // lateral esquerda, quase neutra
+  caixa("#6d4dff", 7.2, 1.8, 9.5, 9, 0.2, 1.2); // lateral azul ultravioleta
+  caixa("#54dfff", 13, 0.45, 10.5, 6.4, 1.2, -5.8); // fio de ciano atrás para chanfros
+  caixa("#8b00ff", 3.6, 9, 1.3, 0, -8, 3); // rebatedor violeta
+  caixa("#ffffff", 5.8, 0.48, 7.5, -3.4, 2.4, 8); // risco branco frontal
+  caixa("#c6f6ff", 4.8, 3.2, 0.48, 4.5, 4.5, 7); // risco ciano-branco à direita
 
   const pmrem = new PMREMGenerator(renderer);
   const alvo = pmrem.fromScene(estudio, 0.035, 0.1, 100, { size: 128 });
