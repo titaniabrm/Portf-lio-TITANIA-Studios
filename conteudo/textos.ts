@@ -8,10 +8,10 @@ const t = (pt: string, en: string): Texto => ({ pt, en });
 export const NOME_MARCA = "TITANIA Studios";
 
 export const META = {
-  titulo: t("TITANIA Studios: jogos, sites e sistemas", "TITANIA Studios: games, websites and systems"),
+  titulo: t("TITANIA Studios — Jogos, Aplicações Web e Sistemas", "TITANIA Studios — Games, Web Apps & Systems"),
   descricao: t(
-    "Portfólio interativo da TITANIA Studios. Jogos e sistemas no Roblox, construção 3D, interfaces, sites e bots de Discord, com projetos reais.",
-    "Interactive portfolio of TITANIA Studios. Roblox games and systems, 3D building, interfaces, websites and Discord bots, all from real projects.",
+    "Portfólio interativo da TITANIA Studios. Desenvolvimento full-stack, sites e lojas digitais, jogos e modelagem 3D, UI/UX, bots de Discord e integrações de APIs.",
+    "Interactive portfolio of TITANIA Studios. Full-stack web development, websites and digital stores, games and 3D modeling, UI/UX, Discord bots, and API integrations.",
   ),
 };
 
@@ -78,112 +78,112 @@ export const CATEGORIA: Record<Categoria | "todos", Texto> = {
 };
 
 export const CAPA = {
-  titulo: t("Jogos, sites e tudo que liga um ao outro.", "Games, websites and everything that connects them."),
+  titulo: t("Jogos, aplicações web e sistemas conectados.", "Games, web apps and connected systems."),
   texto: t(
-    "Sou o criador da TITANIA Studios. No meu maior projeto, uma promoção feita no site abre um portão dentro do jogo.",
-    "I'm the creator behind TITANIA Studios. In my biggest project, a promotion made on the website opens a gate inside the game.",
+    "À frente da TITANIA Studios, projeto e desenvolvo experiências digitais completas — de jogos e mundos 3D a plataformas web, lojas virtuais, interfaces e automações integradas.",
+    "At TITANIA Studios, I design and engineer complete digital experiences — from games and 3D worlds to web platforms, online stores, interfaces, and integrated automation.",
   ),
   explorar: t("Explorar projetos", "Explore projects"),
   conhecer: t("Conhecer especialidades", "See specialties"),
-  role: t("Role para desmontar", "Scroll to take it apart"),
+  role: t("Role para explorar", "Scroll to explore"),
 };
 
 export const SOBRE = {
-  titulo: t("Eu monto as peças que faltam.", "I build the missing pieces."),
+  titulo: t("Engenharia criativa de ponta a ponta.", "Creative engineering from end to end."),
   paragrafos: [
     t(
-      "TITANIA Studios é o nome com que assino meus trabalhos. Passo do Luau para o TypeScript e do Blender para o banco de dados porque os projetos pedem as quatro coisas.",
-      "TITANIA Studios is the name I sign my work with. I move from Luau to TypeScript and from Blender to databases because the projects need all four.",
+      "TITANIA Studios é o estúdio independente com que assino meus trabalhos. Atuo entre engenharia de jogos, modelagem 3D, design de interfaces e desenvolvimento full-stack — transitando de Luau e Blender para TypeScript, Next.js e bancos de dados para entregar produtos completos, sólidos e bem acabados.",
+      "TITANIA Studios is the independent studio behind my work. I operate across game engineering, 3D modeling, UI design, and full-stack web development — moving from Luau and Blender to TypeScript, Next.js, and databases to deliver complete, polished products.",
     ),
     t(
-      "Gosto do ponto em que uma parte encontra a outra: a patente que vira acesso, a planta que vira cenário, o comando que vira cargo.",
-      "I like the point where one part meets another: the rank that becomes access, the plan that becomes a place, the command that becomes a role.",
+      "O que mais gosto de construir são ecossistemas digitais vivos: interfaces responsivas com identidade marcante, ambientes 3D otimizados, sistemas seguros no servidor e integrações em tempo real onde web, jogos, lojas e comunidades funcionam como uma única plataforma.",
+      "What I enjoy building most are living digital ecosystems: responsive interfaces with a distinct visual identity, optimized 3D environments, secure server-side systems, and real-time integrations where web apps, games, stores, and communities work as one unified platform.",
     ),
   ],
-  processoTitulo: t("Como um projeto anda", "How a project moves"),
+  processoTitulo: t("Método de trabalho", "How I work"),
   processo: [
     {
-      titulo: t("Meço o que já existe", "I measure what already exists"),
-      texto: t("Antes de trocar qualquer coisa, conto peças, luzes, distâncias e dependências.", "Before changing anything, I count parts, lights, distances and dependencies."),
+      titulo: t("Diagnóstico técnico", "Technical discovery"),
+      texto: t("Antes de escrever código ou modelar, mapeio requisitos, gargalos, dependências e métricas de referência do projeto.", "Before writing code or modeling, I map requirements, bottlenecks, dependencies, and baseline project metrics."),
       imagem: "roblox/projeto/arena-topo",
       alt: t("Planta da arena vista de cima", "Top view of the arena plan"),
     },
     {
-      titulo: t("Desenho e mostro", "I draw it and show it"),
-      texto: t("A obra vira planta cotada e imagem. Só começo depois da aprovação.", "The build becomes a dimensioned plan and a picture. I only start after approval."),
+      titulo: t("Arquitetura e protótipo", "Architecture & prototyping"),
+      texto: t("Estruturo o projeto em plantas, fluxos e prévias visuais para validar escopo, proporção e experiência antes da execução.", "I structure the project into blueprints, flows, and visual previews to validate scope, proportions, and UX before execution."),
       imagem: "roblox/projeto/patio-planta",
       alt: t("Planta cotada do pátio de formaturas", "Dimensioned plan of the parade ground"),
     },
     {
-      titulo: t("Construo com volta garantida", "I build with a way back"),
-      texto: t("Cada etapa tem cópia do que havia antes. Se não ficar bom, volta em minutos.", "Every step keeps a copy of what was there. If it isn't right, it goes back in minutes."),
+      titulo: t("Implementação incremental", "Incremental delivery"),
+      texto: t("Desenvolvo em etapas versionadas e reversíveis, preservando estabilidade, desempenho e fidelidade visual a cada entrega.", "I build in versioned, reversible milestones, preserving stability, performance, and visual fidelity at every step."),
       imagem: "roblox/fotos/arena-ruinas",
       alt: t("Prédio em ruínas da arena dentro do jogo", "The arena's ruined building inside the game"),
     },
     {
-      titulo: t("Meço de novo", "I measure again"),
-      texto: t("O mesmo número do começo diz se melhorou: peças a menos, nada piscando, rota possível.", "The same number from the start tells me if it improved: fewer parts, no flicker, a route that works."),
+      titulo: t("Auditoria e otimização", "Auditing & optimization"),
+      texto: t("Valido o resultado com indicadores reais — desempenho, responsividade, fluidez e comportamento em produção — antes de concluir.", "I validate the outcome against real indicators — performance, responsiveness, frame rate, and production behavior — before shipping."),
       imagem: "roblox/fotos/patio-frente",
       alt: t("Pátio de formaturas pronto no jogo", "Finished parade ground in the game"),
     },
   ],
-  ferramentasTitulo: t("Ferramentas que uso", "Tools I use"),
-  ferramentasDica: t("Escolha uma para ver onde ela entrou.", "Pick one to see where it was used."),
+  ferramentasTitulo: t("Stack e ferramentas", "Stack & tools"),
+  ferramentasDica: t("Selecione uma tecnologia para ver como a utilizo nos projetos.", "Select a technology to see how I use it across projects."),
   ferramentas: [
-    { nome: "Roblox Studio", onde: t("Onde o EB da NATA é montado, da iluminação aos scripts.", "Where EB da NATA is assembled, from lighting to scripts.") },
-    { nome: "Luau", onde: t("Portões, arena, economia, missões e cinema de carregamento.", "Gates, arena, economy, missions and the loading film.") },
-    { nome: "Blender", onde: t("Arena, pátio, ilha dos parkours e as doze armas.", "Arena, parade ground, parkour island and the twelve weapons.") },
-    { nome: "Python", onde: t("Geradores de geometria e o validador de saltos dos parkours.", "Geometry generators and the parkour jump validator.") },
-    { nome: "TypeScript", onde: t("Site do EB, bot do Discord e este portfólio.", "The EB website, the Discord bot and this portfolio.") },
-    { nome: "JavaScript", onde: t("Primeira versão do bot e scripts de apoio.", "The bot's first version and helper scripts.") },
-    { nome: "React", onde: t("Interfaces dos dois sites e deste portfólio.", "Interfaces of both websites and this portfolio.") },
-    { nome: "Next.js", onde: t("Base do site do EB, da IMP Store e deste portfólio.", "Foundation of the EB site, IMP Store and this portfolio.") },
-    { nome: "Node.js", onde: t("Bot do Discord e ferramentas de automação.", "Discord bot and automation tools.") },
-    { nome: "Supabase", onde: t("Patentes, histórico e permissões do site do EB.", "Ranks, history and permissions on the EB website.") },
-    { nome: "Git", onde: t("Histórico de versões dos sites e do bot.", "Version history of the websites and the bot.") },
-    { nome: "GitHub", onde: t("Repositórios dos sites e do bot.", "Repositories for the websites and the bot.") },
-    { nome: "Vercel", onde: t("Onde os dois sites estão no ar.", "Where both websites are live.") },
+    { nome: "Roblox Studio", onde: t("Desenvolvimento de jogos, iluminação, level design e sistemas completos em produção.", "Game development, lighting, level design, and full production systems.") },
+    { nome: "Luau", onde: t("Arquitetura cliente-servidor, sistemas de combate, permissões, economia, UI e animações procedurais.", "Client-server architecture, combat systems, permissions, economy, UI, and procedural animations.") },
+    { nome: "Blender", onde: t("Modelagem 3D de cenários, arquitetura, props, armas e ativos otimizados para tempo real.", "3D modeling for environments, architecture, props, weapons, and real-time optimized assets.") },
+    { nome: "Python", onde: t("Automação de pipelines 3D, geradores procedurais de geometria e validadores de física.", "3D pipeline automation, procedural geometry generators, and physics validators.") },
+    { nome: "TypeScript", onde: t("Aplicações web full-stack, APIs tipadas, bots serverless e experiências interativas em WebGL.", "Full-stack web apps, typed APIs, serverless bots, and interactive WebGL experiences.") },
+    { nome: "JavaScript", onde: t("Automação, ferramentas de build, testes automatizados de navegador e scripts de integração.", "Automation, build tooling, automated browser testing, and integration scripts.") },
+    { nome: "React", onde: t("Interfaces modernas, componentes reutilizáveis e painéis interativos de alta fluidez.", "Modern interfaces, reusable component systems, and fluid interactive dashboards.") },
+    { nome: "Next.js", onde: t("Plataformas web, lojas digitais, sistemas com autenticação e portfólios de alto desempenho.", "Web platforms, digital stores, authenticated systems, and high-performance portfolios.") },
+    { nome: "Node.js", onde: t("Serviços backend, bots de Discord, webhooks assinados e pipelines de processamento de mídia.", "Backend services, Discord bots, signed webhooks, and media processing pipelines.") },
+    { nome: "Supabase", onde: t("Banco de dados PostgreSQL, controle de acesso, registro de auditoria e autenticação.", "PostgreSQL databases, access control, audit trails, and authentication.") },
+    { nome: "Git", onde: t("Controle de versão estruturado, pontos de recuperação seguros e evolução contínua.", "Structured version control, safe recovery points, and continuous iteration.") },
+    { nome: "GitHub", onde: t("Gestão de repositórios, documentação técnica e organização de entregas.", "Repository management, technical documentation, and release workflows.") },
+    { nome: "Vercel", onde: t("Deploy em produção, entrega global em borda e hospedagem de aplicações Next.js.", "Production deployments, global edge delivery, and hosting for Next.js applications.") },
   ],
 };
 
 export const ESPECIALIDADES = {
-  titulo: t("Sete peças do mesmo trabalho", "Seven pieces of the same work"),
-  texto: t("Cada área tem um exemplo real. Mexa neles.", "Each area has a real example. Try them."),
+  titulo: t("Sete frentes de atuação", "Seven core capabilities"),
+  texto: t("Cada disciplina abaixo traz uma demonstração interativa construída a partir de projetos reais.", "Each discipline below features an interactive showcase built from real production work."),
   verProjeto: t("Ver o projeto", "See the project"),
   itens: {
     roblox: {
-      titulo: t("Desenvolvimento Roblox", "Roblox development"),
-      texto: t("Sistemas em Luau que decidem no servidor. Este portão usa a regra abaixo no jogo.", "Luau systems that decide on the server. This gate runs the rule below in the game."),
+      titulo: t("Engenharia Roblox & Luau", "Roblox & Luau Engineering"),
+      texto: t("Sistemas autoritativos no servidor com foco em segurança, sincronização e resposta limpa. Teste uma regra real de controle de acesso.", "Server-authoritative systems built for security, sync, and crisp feedback. Test a real access-control rule below."),
       projeto: "controle-de-acesso",
     },
     construcao: {
-      titulo: t("Construção e 3D", "Building and 3D"),
-      texto: t("Mapas, interiores e modelos que saem do Blender e chegam ao jogo com a mesma medida. Arraste o corte.", "Maps, interiors and models that leave Blender and reach the game at the same scale. Drag the cut."),
+      titulo: t("Modelagem 3D & Level Design", "3D Modeling & Level Design"),
+      texto: t("Cenários, interiores e ativos modelados no Blender com precisão de escala e otimização de performance. Arraste o comparador.", "Environments, interiors, and assets modeled in Blender with exact scale and performance optimization. Drag the slider."),
       projeto: "patio-de-formaturas",
     },
     interfaces: {
-      titulo: t("Interfaces", "UI and UX"),
-      texto: t("A mesma tela, em dois tamanhos de mão. Troque o aparelho e compare.", "The same screen for two hand sizes. Switch the device and compare."),
+      titulo: t("UI/UX & Interfaces Responsivas", "UI/UX & Responsive Interfaces"),
+      texto: t("Design de telas focado em legibilidade, hierarquia e ergonomia tanto em monitores amplos quanto no toque mobile. Alterne o aparelho.", "Screen design focused on clarity, hierarchy, and ergonomics across wide monitors and mobile touchscreens. Switch devices."),
       projeto: "interfaces-do-eb",
     },
     design: {
-      titulo: t("Design gráfico", "Graphic design"),
-      texto: t("Logotipos de jogo, banners, passes e materiais de cenário.", "Game logos, banners, passes and in-game printed material."),
+      titulo: t("Identidade Visual & Direção de Arte", "Visual Identity & Art Direction"),
+      texto: t("Logotipos, sistemas gráficos, emblemas, banners e materiais visuais criados com linguagem consistente.", "Logos, graphic systems, badges, banners, and visual assets crafted with a cohesive identity."),
       projeto: "interfaces-do-eb",
     },
     discord: {
-      titulo: t("Bots de Discord", "Discord bots"),
-      texto: t("Comandos que mexem em cargos, fichas e promoções. Escolha um.", "Commands that handle roles, records and promotions. Pick one."),
+      titulo: t("Bots & Ecossistemas Discord", "Discord Bots & Communities"),
+      texto: t("Bots serverless com comandos slash, painéis interativos, verificação de contas e automação de cargos em tempo real.", "Serverless bots with slash commands, interactive panels, account verification, and real-time role automation."),
       projeto: "bot-do-discord",
     },
     web: {
-      titulo: t("Sites e lojas", "Websites and stores"),
-      texto: t("Sites completos, com conta, painel e versão para celular. Gravação real, sem montagem.", "Complete sites with accounts, admin panels and mobile versions. Real recording, no staging."),
+      titulo: t("Aplicações Web & E-commerce", "Web Apps & E-Commerce"),
+      texto: t("Sites modernos, lojas virtuais e painéis administrativos com foco em velocidade, SEO e experiência desktop/mobile.", "Modern websites, online stores, and admin panels built for speed, SEO, and seamless desktop/mobile UX."),
       projeto: "imp-store",
     },
     automacao: {
-      titulo: t("Automação e APIs", "Automation and APIs"),
-      texto: t("Uma promoção no site percorre quatro sistemas sozinha. Acompanhe o caminho.", "One promotion on the website travels through four systems on its own. Follow the path."),
+      titulo: t("APIs & Integrações Multiplataforma", "APIs & Cross-Platform Integrations"),
+      texto: t("Arquiteturas conectadas que sincronizam dados, permissões e eventos entre web, jogos e Discord automaticamente.", "Connected architectures that synchronize data, permissions, and events across web, games, and Discord automatically."),
       projeto: "site-eb-da-nata",
     },
   },
@@ -328,9 +328,9 @@ export const GALERIA = {
 };
 
 export const FIM = {
-  titulo: t("Montado de novo.", "Back in one piece."),
-  texto: t("Arraste o símbolo para girar.", "Drag the symbol to spin it."),
-  parado: t("Obrigado por ver até aqui.", "Thanks for making it this far."),
+  titulo: t("Pronto para o próximo projeto.", "Ready for the next build."),
+  texto: t("Arraste o símbolo para interagir.", "Drag the symbol to interact."),
+  parado: t("Obrigado por visitar a TITANIA Studios.", "Thanks for visiting TITANIA Studios."),
 };
 
 export const PAGINA = {

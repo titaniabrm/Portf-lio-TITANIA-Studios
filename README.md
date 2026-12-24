@@ -7,7 +7,7 @@
 
 # TITANIA Studios
 
-**Jogos, sites e tudo que liga um ao outro.**
+**Jogos, aplicações web e sistemas conectados.**
 
 *Portfólio interativo em WebGL/Three.js, Next.js 16 e GSAP — bilíngue (PT-BR / EN), 100% estático e construído sobre projetos reais.*
 
