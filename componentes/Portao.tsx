@@ -129,7 +129,7 @@ export function MesmaTela() {
   );
 }
 
-export function Comandos() {
+export function Comandos({ comPainel = false }: { comPainel?: boolean }) {
   const { t } = usePreferencias();
   const [i, setI] = useState(0);
   return (
@@ -143,9 +143,26 @@ export function Comandos() {
           </li>
         ))}
       </ul>
-      <p className="guia self-start lg:sticky lg:top-[38vh] lg:max-w-[30rem]" aria-live="polite">
-        {t(COMANDOS.lista[i]!.faz)}
-      </p>
+      <div className="grid content-start gap-6 self-start lg:sticky lg:top-[22vh]">
+        <p className="guia lg:max-w-[30rem]" aria-live="polite">
+          {t(COMANDOS.lista[i]!.faz)}
+        </p>
+        {comPainel && (
+          <figure className="max-w-[34rem]">
+            <div className="moldura moldura-ui">
+              <Imagem
+                arquivo="discord/posto-verificacao"
+                alt={{ pt: "Painel do Posto de Verificação do bot EB NATA no Discord", en: "EB NATA bot Verification Post panel on Discord" }}
+                tamanhos="(min-width: 1024px) 34rem, 100vw"
+                className="h-auto w-full"
+              />
+            </div>
+            <figcaption className="miudo mt-3">
+              {t({ pt: "Posto de Verificação real do bot EB NATA no Discord.", en: "Live Verification Post of the EB NATA bot on Discord." })}
+            </figcaption>
+          </figure>
+        )}
+      </div>
     </div>
   );
 }

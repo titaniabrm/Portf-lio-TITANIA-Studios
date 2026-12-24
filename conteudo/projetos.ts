@@ -23,6 +23,12 @@ const tela = (nome: string, pt: string, en: string, legenda?: Texto): Imagem => 
   legenda,
   origem: "site",
 });
+const bot = (nome: string, pt: string, en: string, legenda?: Texto): Imagem => ({
+  arquivo: `discord/${nome}`,
+  alt: { pt, en },
+  legenda,
+  origem: "discord",
+});
 
 const PROJETO_JOGO: [Texto, Texto] = [
   { pt: "Projeto no Blender", en: "Blender design" },
@@ -599,7 +605,26 @@ export const PROJETOS: Projeto[] = [
     tecnologias: ["TypeScript", "Node.js", "Next.js", "Supabase"],
     capa: { arquivo: "arte/bot-comandos", alt: { pt: "Os oito comandos do bot alinhados em uma barra diagonal violeta, com promover em destaque", en: "The bot's eight commands lined up along a violet diagonal slash, with promover highlighted" }, origem: "projeto" },
     capaEmPe: "arte/bot-comandos-em-pe",
-    galeria: [],
+    galeria: [
+      bot(
+        "posto-verificacao",
+        "Painel do Posto de Verificação do bot EB NATA no Discord, com banner militar e botões Verificar, Atualizar cargos e Ajuda",
+        "EB NATA bot Verification Post panel on Discord, with military banner and Verify, Update roles and Help buttons",
+        { pt: "Posto de Verificação no Discord, com botões interativos para vincular conta e sincronizar cargos.", en: "Verification Post on Discord, with interactive buttons to link accounts and sync roles." },
+      ),
+      bot(
+        "comandos-1",
+        "Lista de comandos slash do bot EB NATA no Discord: /ajuda, /cargos, /cdp, /configurar, /ficha, /promover e /punir",
+        "EB NATA bot slash command list on Discord: /ajuda, /cargos, /cdp, /configurar, /ficha, /promover and /punir",
+        { pt: "Comandos slash nativos do bot no Discord (/ajuda a /punir).", en: "Native bot slash commands on Discord (/ajuda to /punir)." },
+      ),
+      bot(
+        "comandos-2",
+        "Comandos /rebaixar e /verificar do bot EB NATA no seletor do Discord",
+        "EB NATA bot /rebaixar and /verificar commands in the Discord command picker",
+        { pt: "Comandos /rebaixar e /verificar para gestão de hierarquia e vínculo com o Roblox.", en: "/rebaixar and /verificar commands for hierarchy management and Roblox linking." },
+      ),
+    ],
     demonstracao: "comandos",
     creditos: [COMUNIDADE],
   },

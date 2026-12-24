@@ -132,7 +132,7 @@ export function Ampliavel({ imagem, indice, tamanhos, proporcao }: { imagem: Dad
   const g = useContext(ContextoGaleria);
   return (
     <figure>
-      <button type="button" className="ampliar moldura" style={{ aspectRatio: proporcao }} onClick={() => g?.abrir(indice)} aria-label={`${t(UI.telaCheia)}: ${t(imagem.alt)}`}>
+      <button type="button" className={`ampliar moldura${imagem.origem === "discord" ? " moldura-ui" : ""}`} style={{ aspectRatio: proporcao }} onClick={() => g?.abrir(indice)} aria-label={`${t(UI.telaCheia)}: ${t(imagem.alt)}`}>
         <Imagem arquivo={imagem.arquivo} alt={null} tamanhos={tamanhos} />
       </button>
       <figcaption className="miudo mt-3 flex flex-wrap justify-between gap-x-6">

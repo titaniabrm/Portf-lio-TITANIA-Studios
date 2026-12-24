@@ -24,11 +24,12 @@ const DEMOS: Record<Demonstracao, () => React.ReactNode> = {
   animacoes: () => <Animacoes />,
 };
 
-/** Tamanho no mosaico conforme a proporção: retratos ocupam menos colunas e panorâmicas preservam enquadramento. */
+/** Tamanho no mosaico conforme a proporção: retratos ocupam menos colunas, capturas compactas preservam proporção nativa e panorâmicas evitam cortes. */
 function porte(arquivo: string, i: number): { t: "largo" | "meio" | "alto"; p: string } {
   const { w, h } = dadosDaMidia(arquivo);
   const r = w / h;
   if (r < 0.85) return { t: "alto", p: `${w} / ${h}` };
+  if (w < 900) return { t: "meio", p: `${w} / ${h}` };
   if (i % 5 === 0) return { t: "largo", p: `${w} / ${h}` };
   if (r > 2.15) return { t: "meio", p: "16 / 8.5" };
   return { t: "meio", p: "16 / 10" };

@@ -29,8 +29,8 @@ export interface Imagem {
   arquivo: string;
   alt: Texto;
   legenda?: Texto;
-  /** Diz de onde vem a imagem: tela do jogo, projeto no Blender ou site no ar. */
-  origem: "jogo" | "projeto" | "site";
+  /** Diz de onde vem a imagem: tela do jogo, projeto no Blender, site no ar ou Discord. */
+  origem: "jogo" | "projeto" | "site" | "discord";
 }
 
 export interface Video {

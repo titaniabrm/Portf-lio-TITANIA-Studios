@@ -54,6 +54,7 @@ export const UI = {
     jogo: t("Captura do jogo", "In-game capture"),
     projeto: t("Arte do projeto", "Project artwork"),
     site: t("Captura do site", "Website capture"),
+    discord: t("Captura do Discord", "Discord capture"),
   },
 };
 

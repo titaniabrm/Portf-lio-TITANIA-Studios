@@ -300,6 +300,35 @@
   "h": 1386,
   "video": true
  },
+ "discord/comandos-1": {
+  "id": "discord-comandos-1-7bc4a922",
+  "w": 534,
+  "h": 416,
+  "larguras": [
+   480,
+   534
+  ],
+  "cor": "#282828"
+ },
+ "discord/comandos-2": {
+  "id": "discord-comandos-2-2e7947a2",
+  "w": 364,
+  "h": 110,
+  "larguras": [
+   364
+  ],
+  "cor": "#282828"
+ },
+ "discord/posto-verificacao": {
+  "id": "discord-posto-verificacao-ca833def",
+  "w": 752,
+  "h": 591,
+  "larguras": [
+   480,
+   752
+  ],
+  "cor": "#282828"
+ },
  "roblox/filme/entrada": {
   "id": "filme-entrada-0a598e53",
   "w": 1888,

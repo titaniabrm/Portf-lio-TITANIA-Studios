@@ -22,8 +22,10 @@ const INDICE = path.join(RAIZ, "conteudo", "midias.json");
 const LARGURAS = [480, 960, 1600, 2560];
 const PERFIL_MIDIA = "hd-v2";
 
-/** Recortes que tiram o contador de FPS e a carteira das fotos feitas no Studio. */
-const RECORTES = {};
+/** Recortes cirúrgicos de artefatos de captura (os arquivos originais permanecem intactos). */
+const RECORTES = {
+  "discord/comandos-1": { left: 0, top: 0, width: 534, height: 416 },
+};
 
 const curto = (b) => createHash("sha1").update(b).digest("hex").slice(0, 8);
 const nomeLimpo = (a) => a.replace(/^(roblox|capturas)\//, "").replace(/[^a-z0-9]+/gi, "-").toLowerCase();

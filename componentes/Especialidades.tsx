@@ -97,7 +97,7 @@ export function Especialidades() {
 
         <div className="cena-esp grid gap-14">
           <Cabeca chave="discord" peca={4} ao="direita" />
-          <Comandos />
+          <Comandos comPainel />
         </div>
 
         <div className="cena-esp grid gap-14">
